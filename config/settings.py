@@ -31,10 +31,10 @@ class Settings(BaseSettings):
     app_env: str = "development"
     log_level: str = "INFO"
 
-    # LLM Settings
+    # LLM Settings (Configurable via environment or defaults to modern Gemini models)
     gemini_api_key: Optional[str] = None
-    gemini_model: str = "gemini-1.5-flash"
-    gemini_fallback_model: str = "gemini-1.5-pro"
+    gemini_model: str = "gemini-3.6-flash"
+    gemini_fallback_model: str = "gemini-3.7-flash"
     max_retries: int = 3
     timeout_seconds: int = 30
 

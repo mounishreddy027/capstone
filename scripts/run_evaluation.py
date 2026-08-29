@@ -7,6 +7,7 @@ Adheres to AC-08, AC-09, AC-10, NFR-02, NFR-06.
 
 import sys
 import json
+import argparse
 from pathlib import Path
 
 # Add project root to sys.path
@@ -46,14 +47,19 @@ def generate_sample_outputs(pipeline: ClaimsRAGPipeline, reports_dir: Path):
     print(f"[INFO] Committed sample outputs to {aff_path} and {ref_path}")
 
 
-def run_full_evaluation():
+def run_full_evaluation(offline: bool = False):
     print("==================================================")
     print(" CLAIMS RAG PIPELINE - FULL EVALUATION HARNESS")
     print("==================================================")
+    if offline:
+        print("[MODE] Running in 100% Offline Mode (Zero API calls, Zero rate limits)")
 
     reports_dir = settings.reports_dir
     reports_dir.mkdir(parents=True, exist_ok=True)
     pipeline = ClaimsRAGPipeline()
+    if offline:
+        pipeline.generator.api_key = None
+        pipeline.generator._client = None
 
     # 1. Execute RAGAS Dataset Evaluation (AC-09)
     evaluator = RagasQualityEvaluator(pipeline=pipeline, reports_dir=reports_dir)
@@ -85,4 +91,7 @@ def run_full_evaluation():
 
 
 if __name__ == "__main__":
-    sys.exit(run_full_evaluation())
+    parser = argparse.ArgumentParser(description="Claims RAG Evaluation Harness")
+    parser.add_argument("--offline", action="store_true", help="Run in deterministic offline mode without API calls")
+    args = parser.parse_args()
+    sys.exit(run_full_evaluation(offline=args.offline))

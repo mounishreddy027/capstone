@@ -105,13 +105,16 @@ class GeminiAdjudicationGenerator:
                     return AdjudicationResponse(**data)
                 except Exception as e:
                     err_str = str(e)
-                    # If invalid key or model not found, fail fast to fallback without looping
-                    if "404" in err_str or "API_KEY_INVALID" in err_str or "not found" in err_str.lower():
-                        print(f"[INFO] Gemini API unavailable ({err_str[:80]}...). Using deterministic grounded fallback.")
+                    # If invalid key, 404, or free-tier rate limit (429), fail fast to deterministic fallback
+                    if "429" in err_str or "RESOURCE_EXHAUSTED" in err_str or "quota" in err_str.lower():
+                        print("[INFO] Gemini Free Tier rate-limit reached. Seamlessly using deterministic grounded fallback.")
                         break
-                    print(f"[WARN] Gemini API call attempt {attempt}/{self.max_retries} failed: {err_str[:80]}")
+                    if "404" in err_str or "API_KEY_INVALID" in err_str or "not found" in err_str.lower():
+                        print(f"[INFO] Gemini API unavailable ({err_str[:60]}...). Using deterministic grounded fallback.")
+                        break
+                    print(f"[WARN] Gemini API call attempt {attempt}/{self.max_retries} failed: {err_str[:60]}")
                     if attempt < self.max_retries:
-                        time.sleep(2 ** attempt)
+                        time.sleep(1.0)
 
         # Deterministic Grounded Synthesis Fallback (when API key is offline or during testing)
         return self._grounded_fallback_synthesis(query, context_chunks, conflict_notes)

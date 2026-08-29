@@ -1,0 +1,31 @@
+# Core Orchestration & Language Framework
+python-dotenv>=1.0.0
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+pyyaml>=6.0.0
+rich>=13.0.0
+
+# Gemini LLM Provider (Approved provider)
+google-generativeai>=0.8.0
+google-genai>=0.1.0
+langchain>=0.3.0
+langchain-core>=0.3.0
+langchain-google-genai>=2.0.0
+
+# Embeddings & Vector Search (In-process, Open Source)
+sentence-transformers>=3.0.0
+chromadb>=0.5.0
+rank_bm25>=0.2.2
+torch>=2.2.0
+
+# Evaluation & Metrics
+ragas>=0.2.0
+datasets>=2.19.0
+
+# UI & Visualization (Optional/Bonus)
+streamlit>=1.35.0
+
+# Testing & Quality Assurance
+pytest>=8.0.0
+pytest-asyncio>=0.23.0
+pytest-cov>=5.0.0

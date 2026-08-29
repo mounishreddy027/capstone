@@ -1,0 +1,11 @@
+# Feature Toggles Configuration
+# Master Prompt Section 10: Centrally managed, testable in ON/OFF states, fail-safe
+
+features:
+  enable_hybrid_search: true
+  enable_reranking: true
+  enable_query_transformation: true
+  enable_clause_conflict_surfacing: true
+  enable_crag_adaptive_fallback: true
+  enable_pii_masking: true
+  enable_debug_logging: false

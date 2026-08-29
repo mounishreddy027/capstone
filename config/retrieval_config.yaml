@@ -1,0 +1,49 @@
+# Retrieval and Ingestion Hyper-parameters Configuration
+# Adheres to NFR-04 (Externalized parameters, not hardcoded inline)
+
+ingestion:
+  chunking_strategy: "clause_aware_hierarchical"
+  max_chunk_size_tokens: 400
+  chunk_overlap_tokens: 60
+  preserve_clause_boundaries: true
+  metadata_fields:
+    - "document_id"
+    - "document_title"
+    - "document_type"
+    - "section_id"
+    - "section_title"
+    - "clause_id"
+    - "clause_title"
+    - "coverage_type"
+    - "effective_date"
+
+retrieval:
+  hybrid_mode: "rrf" # Options: rrf, weighted_sum
+  rrf_k: 60
+  lexical:
+    engine: "bm25"
+    top_k: 12
+    bm25_k1: 1.5
+    bm25_b: 0.75
+  dense:
+    model: "BAAI/bge-small-en-v1.5"
+    top_k: 12
+    distance_metric: "cosine"
+  reranker:
+    enabled: true
+    model: "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    top_k: 4
+    min_relevance_threshold: 0.15
+
+query_transformation:
+  enabled: true
+  enable_expansion: true
+  enable_decomposition: true
+  max_sub_queries: 3
+
+guardrails:
+  abstention_threshold: 0.65
+  enforce_clause_citations: true
+  max_citations_per_answer: 5
+  strict_grounding_only: true
+  legal_advice_disclaimer: "Disclaimer: This automated assistant provides policy guidance based strictly on verified documentation. It does not constitute binding legal, claims adjudication, or financial advice."

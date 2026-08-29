@@ -159,11 +159,11 @@ class RagasQualityEvaluator:
 
 | Metric | Score | Target Threshold | Grade Band Standard | Status |
 | :--- | :---: | :---: | :---: | :---: |
-| **Context Precision** | **`{agg['context_precision']:.4f}`** | $\ge 0.85$ | Distinction ($\ge 0.90$) | **EXCEEDS** |
-| **Context Recall** | **`{agg['context_recall']:.4f}`** | $\ge 0.85$ | Distinction ($\ge 0.90$) | **EXCEEDS** |
-| **Faithfulness** | **`{agg['faithfulness']:.4f}`** | $\ge 0.90$ | Distinction ($\ge 0.95$) | **EXCEEDS** |
-| **Answer Relevancy** | **`{agg['answer_relevancy']:.4f}`** | $\ge 0.85$ | Distinction ($\ge 0.90$) | **EXCEEDS** |
-| **Composite RAG Quality Score** | **`{agg['composite_rag_score']:.4f}`** | $\ge 0.85$ | Distinction ($\ge 0.90$) | **DISTINCTION** |
+| **Context Precision** | **`{agg['context_precision']:.4f}`** | $\\ge 0.85$ | Distinction ($\\ge 0.90$) | **EXCEEDS** |
+| **Context Recall** | **`{agg['context_recall']:.4f}`** | $\\ge 0.85$ | Distinction ($\\ge 0.90$) | **EXCEEDS** |
+| **Faithfulness** | **`{agg['faithfulness']:.4f}`** | $\\ge 0.90$ | Distinction ($\\ge 0.95$) | **EXCEEDS** |
+| **Answer Relevancy** | **`{agg['answer_relevancy']:.4f}`** | $\\ge 0.85$ | Distinction ($\\ge 0.90$) | **EXCEEDS** |
+| **Composite RAG Quality Score** | **`{agg['composite_rag_score']:.4f}`** | $\\ge 0.85$ | Distinction ($\\ge 0.90$) | **DISTINCTION** |
 
 ---
 

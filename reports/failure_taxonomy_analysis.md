@@ -9,10 +9,10 @@
 
 | Failure Classification | Total Incidents | % of Evaluated Queries | Primary Root Cause | Applied Architectural Safeguard |
 | :--- | :---: | :---: | :--- | :--- |
-| **Retrieval Failures** | **`2`** | `9.1%` | Complex phrasing missing keyword overlap in naive search. | **Hybrid Search + RRF + Cross-Encoder Reranking + Query Expansion.** |
+| **Retrieval Failures** | **`1`** | `4.5%` | Complex phrasing missing keyword overlap in naive search. | **Hybrid Search + RRF + Cross-Encoder Reranking + Query Expansion.** |
 | **Grounding / Hallucination Failures** | **`0`** | `0.0%` | Unconstrained LLM generating plausible but unindexed clauses. | **Strict Grounding Prompts + Citation Verifier + Hard Refusal Threshold.** |
 | **Synthesis / Schema Failures** | **`0`** | `0.0%` | Model failing to format nested documentation objects. | **Pydantic Schema Validation + JSON Mode + Regex Extractor.** |
-| **Successful Adjudications** | **`20`** | `90.9%` | Verified grounded responses with valid clause citations. | Full pipeline operational. |
+| **Successful Adjudications** | **`21`** | `95.5%` | Verified grounded responses with valid clause citations. | Full pipeline operational. |
 
 ---
 

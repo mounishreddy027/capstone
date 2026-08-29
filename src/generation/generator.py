@@ -30,7 +30,13 @@ class GeminiAdjudicationGenerator:
         max_retries: int = 3
     ):
         self.model_name = model_name or settings.gemini_model
-        self.api_key = api_key or os.environ.get("GEMINI_API_KEY") or settings.gemini_api_key
+        raw_key = api_key or os.environ.get("GEMINI_API_KEY") or settings.gemini_api_key
+        # Treat placeholder strings as unconfigured keys
+        if raw_key and (raw_key.startswith("your_") or "placeholder" in raw_key.lower() or raw_key.strip() == ""):
+            self.api_key = None
+        else:
+            self.api_key = raw_key
+            
         self.max_retries = max_retries
         self._client = None
         self._init_client()
@@ -38,12 +44,19 @@ class GeminiAdjudicationGenerator:
     def _init_client(self):
         if self.api_key:
             try:
-                import google.generativeai as genai
-                genai.configure(api_key=self.api_key)
-                self._client = genai.GenerativeModel(self.model_name)
-            except Exception as e:
-                print(f"[WARN] Failed to initialize Gemini API client: {e}")
-                self._client = None
+                # Use official google-genai SDK if available
+                from google import genai
+                self._client = genai.Client(api_key=self.api_key)
+                self._sdk_type = "genai"
+            except Exception:
+                try:
+                    import google.generativeai as legacy_genai
+                    legacy_genai.configure(api_key=self.api_key)
+                    self._client = legacy_genai.GenerativeModel(self.model_name)
+                    self._sdk_type = "legacy"
+                except Exception as e:
+                    print(f"[WARN] Failed to initialize Gemini API client: {e}")
+                    self._client = None
 
     def generate(
         self,
@@ -70,23 +83,35 @@ class GeminiAdjudicationGenerator:
             for attempt in range(1, self.max_retries + 1):
                 try:
                     full_prompt = f"{SYSTEM_PROMPT}\n\n{user_prompt}"
-                    response = self._client.generate_content(
-                        full_prompt,
-                        generation_config={
-                            "response_mime_type": "application/json",
-                            "temperature": 0.1
-                        }
-                    )
-                    raw_text = response.text
+                    if getattr(self, "_sdk_type", "") == "genai":
+                        response = self._client.models.generate_content(
+                            model=self.model_name,
+                            contents=full_prompt,
+                            config={"response_mime_type": "application/json"}
+                        )
+                        raw_text = response.text
+                    else:
+                        response = self._client.generate_content(
+                            full_prompt,
+                            generation_config={
+                                "response_mime_type": "application/json",
+                                "temperature": 0.1
+                            }
+                        )
+                        raw_text = response.text
+
                     clean_json = self._extract_json(raw_text)
                     data = json.loads(clean_json)
                     return AdjudicationResponse(**data)
                 except Exception as e:
-                    print(f"[WARN] Gemini API call attempt {attempt}/{self.max_retries} failed: {e}")
+                    err_str = str(e)
+                    # If invalid key or model not found, fail fast to fallback without looping
+                    if "404" in err_str or "API_KEY_INVALID" in err_str or "not found" in err_str.lower():
+                        print(f"[INFO] Gemini API unavailable ({err_str[:80]}...). Using deterministic grounded fallback.")
+                        break
+                    print(f"[WARN] Gemini API call attempt {attempt}/{self.max_retries} failed: {err_str[:80]}")
                     if attempt < self.max_retries:
-                        time.sleep(2 ** attempt)  # Exponential backoff
-                    else:
-                        print("[ERROR] Max retries exceeded on Gemini API. Falling back to grounded extractor.")
+                        time.sleep(2 ** attempt)
 
         # Deterministic Grounded Synthesis Fallback (when API key is offline or during testing)
         return self._grounded_fallback_synthesis(query, context_chunks, conflict_notes)

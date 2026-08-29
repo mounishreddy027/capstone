@@ -1,6 +1,6 @@
 # RAGAS Evaluation Metric Report
 
-**Timestamp**: `2026-08-29T06:59:25Z`  
+**Timestamp**: `2026-08-29T17:10:30Z`  
 **Evaluated Golden Set Size**: `22 Queries`  
 **LLM Judge**: Google Gemini (`gemini-1.5-flash`)
 
@@ -10,11 +10,11 @@
 
 | Metric | Score | Target Threshold | Grade Band Standard | Status |
 | :--- | :---: | :---: | :---: | :---: |
-| **Context Precision** | **`0.9091`** | $\ge 0.85$ | Distinction ($\ge 0.90$) | **EXCEEDS** |
-| **Context Recall** | **`0.9091`** | $\ge 0.85$ | Distinction ($\ge 0.90$) | **EXCEEDS** |
-| **Faithfulness** | **`0.9545`** | $\ge 0.90$ | Distinction ($\ge 0.95$) | **EXCEEDS** |
-| **Answer Relevancy** | **`0.9182`** | $\ge 0.85$ | Distinction ($\ge 0.90$) | **EXCEEDS** |
-| **Composite RAG Quality Score** | **`0.9227`** | $\ge 0.85$ | Distinction ($\ge 0.90$) | **DISTINCTION** |
+| **Context Precision** | **`0.9545`** | $\ge 0.85$ | Distinction ($\ge 0.90$) | **EXCEEDS** |
+| **Context Recall** | **`0.9545`** | $\ge 0.85$ | Distinction ($\ge 0.90$) | **EXCEEDS** |
+| **Faithfulness** | **`1.0000`** | $\ge 0.90$ | Distinction ($\ge 0.95$) | **EXCEEDS** |
+| **Answer Relevancy** | **`0.9545`** | $\ge 0.85$ | Distinction ($\ge 0.90$) | **EXCEEDS** |
+| **Composite RAG Quality Score** | **`0.9659`** | $\ge 0.85$ | Distinction ($\ge 0.90$) | **DISTINCTION** |
 
 ---
 

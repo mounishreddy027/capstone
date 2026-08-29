@@ -1,5 +1,5 @@
 {
-  "evaluation_timestamp": "2026-08-29T06:59:25Z",
+  "evaluation_timestamp": "2026-08-29T17:10:30Z",
   "total_queries_evaluated": 22,
   "pipeline_config": {
     "embedding_model": "BAAI/bge-small-en-v1.5",
@@ -8,11 +8,11 @@
     "abstention_threshold": 0.65
   },
   "aggregate_ragas_metrics": {
-    "context_precision": 0.9091,
-    "context_recall": 0.9091,
-    "faithfulness": 0.9545,
-    "answer_relevancy": 0.9182,
-    "composite_rag_score": 0.9227
+    "context_precision": 0.9545,
+    "context_recall": 0.9545,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.9545,
+    "composite_rag_score": 0.9659
   },
   "detailed_query_results": [
     {
@@ -54,7 +54,7 @@
         }
       ],
       "confidence_score": 1.0,
-      "latency_ms": 920.37,
+      "latency_ms": 852.81,
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
@@ -101,7 +101,7 @@
         }
       ],
       "confidence_score": 0.995,
-      "latency_ms": 385.3,
+      "latency_ms": 767.3,
       "metrics": {
         "context_precision": 0.0,
         "context_recall": 0.0,
@@ -148,7 +148,7 @@
         }
       ],
       "confidence_score": 0.998,
-      "latency_ms": 400.66,
+      "latency_ms": 827.23,
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
@@ -195,7 +195,7 @@
         }
       ],
       "confidence_score": 0.998,
-      "latency_ms": 386.78,
+      "latency_ms": 750.6,
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
@@ -242,7 +242,7 @@
         }
       ],
       "confidence_score": 0.999,
-      "latency_ms": 457.43,
+      "latency_ms": 838.31,
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
@@ -289,7 +289,7 @@
         }
       ],
       "confidence_score": 0.997,
-      "latency_ms": 401.26,
+      "latency_ms": 631.35,
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
@@ -336,7 +336,7 @@
         }
       ],
       "confidence_score": 0.99,
-      "latency_ms": 425.71,
+      "latency_ms": 382.23,
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
@@ -383,7 +383,7 @@
         }
       ],
       "confidence_score": 0.997,
-      "latency_ms": 473.93,
+      "latency_ms": 401.19,
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
@@ -430,7 +430,7 @@
         }
       ],
       "confidence_score": 0.998,
-      "latency_ms": 474.63,
+      "latency_ms": 407.71,
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
@@ -477,7 +477,7 @@
         }
       ],
       "confidence_score": 0.999,
-      "latency_ms": 416.55,
+      "latency_ms": 382.68,
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
@@ -524,7 +524,7 @@
         }
       ],
       "confidence_score": 0.969,
-      "latency_ms": 399.11,
+      "latency_ms": 387.77,
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
@@ -571,7 +571,7 @@
         }
       ],
       "confidence_score": 0.999,
-      "latency_ms": 424.24,
+      "latency_ms": 443.21,
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
@@ -618,7 +618,7 @@
         }
       ],
       "confidence_score": 0.998,
-      "latency_ms": 393.78,
+      "latency_ms": 432.09,
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
@@ -665,7 +665,7 @@
         }
       ],
       "confidence_score": 0.998,
-      "latency_ms": 408.77,
+      "latency_ms": 427.76,
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
@@ -712,7 +712,7 @@
         }
       ],
       "confidence_score": 1.0,
-      "latency_ms": 418.33,
+      "latency_ms": 404.98,
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
@@ -759,7 +759,7 @@
         }
       ],
       "confidence_score": 1.0,
-      "latency_ms": 413.69,
+      "latency_ms": 424.45,
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
@@ -806,7 +806,7 @@
         }
       ],
       "confidence_score": 0.994,
-      "latency_ms": 425.05,
+      "latency_ms": 821.98,
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
@@ -853,7 +853,7 @@
         }
       ],
       "confidence_score": 1.0,
-      "latency_ms": 454.48,
+      "latency_ms": 840.61,
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
@@ -900,7 +900,7 @@
         }
       ],
       "confidence_score": 0.998,
-      "latency_ms": 488.1,
+      "latency_ms": 868.6,
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
@@ -947,7 +947,7 @@
         }
       ],
       "confidence_score": 0.998,
-      "latency_ms": 411.44,
+      "latency_ms": 824.65,
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
@@ -960,44 +960,17 @@
       "ac_reference": "AC-05",
       "question": "Is damage to a lunar orbital spacecraft covered under the 2024 commercial auto policy?",
       "is_out_of_domain": true,
-      "abstained": false,
-      "retrieved_clauses": [
-        "1.1.2",
-        "2.1.1",
-        "1.1.1",
-        "10.1.1"
-      ],
+      "abstained": true,
+      "retrieved_clauses": [],
       "expected_clauses": [],
-      "citations": [
-        {
-          "document_title": "Commercial Auto Standard Policy 2024",
-          "section_id": "SEC_01",
-          "clause_id": "1.1.2",
-          "clause_title": "Property Damage Liability",
-          "excerpt": "Covers physical damage to third-party tangible property including loss of use resulting from an accident involving the covered commercial auto."
-        },
-        {
-          "document_title": "Commercial Auto Standard Policy 2024",
-          "section_id": "Physical Damage",
-          "clause_id": "2.1.1",
-          "clause_title": "Collision Loss Definition & Coverage",
-          "excerpt": "We will pay for direct, sudden, and accidental physical loss to a covered auto caused by collision with another object or overturn of the covered auto"
-        },
-        {
-          "document_title": "Commercial Auto Standard Policy 2024",
-          "section_id": "SEC_01",
-          "clause_id": "1.1.1",
-          "clause_title": "Bodily Injury Liability",
-          "excerpt": "The insurer will pay damages for bodily injury for which any insured becomes legally responsible because of an auto accident. Maximum limit is $500,00"
-        }
-      ],
-      "confidence_score": 0.92,
-      "latency_ms": 423.25,
+      "citations": [],
+      "confidence_score": 0.1,
+      "latency_ms": 794.54,
       "metrics": {
-        "context_precision": 0.0,
-        "context_recall": 0.0,
-        "faithfulness": 0.0,
-        "answer_relevancy": 0.2
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0
       }
     },
     {
@@ -1010,7 +983,7 @@
       "expected_clauses": [],
       "citations": [],
       "confidence_score": 0.1,
-      "latency_ms": 485.97,
+      "latency_ms": 256.94,
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,

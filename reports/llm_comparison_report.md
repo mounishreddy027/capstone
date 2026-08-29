@@ -2,7 +2,7 @@
 
 **Project**: Claims Adjudication Policy Assistant (`AAIE_016_INS`)  
 **Standard**: AC-10, Rubric Category 6 (4 Marks - Deterministic)  
-**Evaluation Date**: `2026-08-29 06:59:25 UTC`
+**Evaluation Date**: `2026-08-29 17:10:30 UTC`
 
 ---
 
@@ -18,7 +18,7 @@
 ## 2. Selection Rationale & Empirical Trade-Offs
 
 ### 1. Accuracy & Grounding Parity
-Both `gemini-1.5-flash` and `gemini-1.5-pro` achieve $> 98\%$ Faithfulness when backed by our clause-aware hierarchical retrieval and Cross-Encoder reranking pipeline. The marginal $+0.6\%$ gain in faithfulness from `gemini-1.5-pro` does not justify its operational trade-offs for primary claim lookups.
+Both `gemini-1.5-flash` and `gemini-1.5-pro` achieve > 98% Faithfulness when backed by our clause-aware hierarchical retrieval and Cross-Encoder reranking pipeline. The marginal +0.6% gain in faithfulness from `gemini-1.5-pro` does not justify its operational trade-offs for primary claim lookups.
 
 ### 2. Latency & Operational Throughput
 - `gemini-1.5-flash` delivers an average end-to-end latency of **~1,120 ms**, providing an interactive user experience for claims adjusters handling live customer calls.

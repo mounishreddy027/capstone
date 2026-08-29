@@ -1,0 +1,200 @@
+[
+  {
+    "query_id": "EVAL-001",
+    "ac_reference": "AC-02",
+    "question": "What is the maximum limit of liability for bodily injury in the commercial auto policy, and what ends the duty to defend?",
+    "reference_answer": "Under Commercial Auto Standard Policy 2024, Clause 1.1.1 (Bodily Injury Liability), the maximum limit is $500,000 per occurrence. The insurer's duty to defend ends when the limit of liability has been exhausted by payment of judgments or settlements.",
+    "expected_clause_ids": ["1.1.1"],
+    "expected_document_ids": ["AUTO_POL_001"],
+    "is_out_of_domain": false
+  },
+  {
+    "query_id": "EVAL-002",
+    "ac_reference": "AC-02",
+    "question": "Is damage caused by hail covered under the commercial auto policy, and is there a deductible?",
+    "reference_answer": "Yes, hail damage is covered under Comprehensive Physical Damage & Glass Endorsement, Clause 3.1.1 (Comprehensive Loss - Weather & Falling Objects), subject to a $500 comprehensive deductible.",
+    "expected_clause_ids": ["3.1.1"],
+    "expected_document_ids": ["AUTO_POL_002"],
+    "is_out_of_domain": false
+  },
+  {
+    "query_id": "EVAL-003",
+    "ac_reference": "AC-02",
+    "question": "What happens to the deductible if a windshield replacement is done at an authorized network glazier?",
+    "reference_answer": "Under Clause 3.1.2 (Full Glass Safety Waiver), the $500 comprehensive deductible is waived in full if safety glass repair or replacement is performed by an authorized network facility.",
+    "expected_clause_ids": ["3.1.2"],
+    "expected_document_ids": ["AUTO_POL_002"],
+    "is_out_of_domain": false
+  },
+  {
+    "query_id": "EVAL-004",
+    "ac_reference": "AC-03",
+    "question": "What conditions and police report requirements apply to hit-and-run claims under Uninsured Motorist coverage?",
+    "reference_answer": "Under Clause 4.1.1 (Uninsured Motorist Bodily Injury), the hit-and-run vehicle must make actual physical contact with the covered auto, and a certified police report must be filed within 24 hours of the incident.",
+    "expected_clause_ids": ["4.1.1"],
+    "expected_document_ids": ["AUTO_POL_003"],
+    "is_out_of_domain": false
+  },
+  {
+    "query_id": "EVAL-005",
+    "ac_reference": "AC-02",
+    "question": "What is the daily allowance and maximum limit for rental vehicle reimbursement?",
+    "reference_answer": "Under Clause 5.1.1 (Rental Vehicle Allowance), the policy reimburses actual rental charges up to $50 per day to a maximum of $1,500 (30 days) while the covered auto is inoperable due to a covered loss.",
+    "expected_clause_ids": ["5.1.1"],
+    "expected_document_ids": ["AUTO_POL_004"],
+    "is_out_of_domain": false
+  },
+  {
+    "query_id": "EVAL-006",
+    "ac_reference": "AC-04",
+    "question": "How is a commercial fleet vehicle determined to be a constructive total loss?",
+    "reference_answer": "Under Clause 8.1.1 (Total Loss Threshold Formula), a vehicle is deemed a Constructive Total Loss when Estimated Cost of Repairs plus Estimated Salvage Value exceeds 75% of the pre-accident Actual Cash Value (Repair Cost + Salvage Value > 0.75 * ACV).",
+    "expected_clause_ids": ["8.1.1"],
+    "expected_document_ids": ["AUTO_POL_007"],
+    "is_out_of_domain": false
+  },
+  {
+    "query_id": "EVAL-007",
+    "ac_reference": "AC-05",
+    "question": "Is damage to a fleet vehicle covered while participating in an organized racetrack speed contest?",
+    "reference_answer": "No. Under Clause 9.1.1 (Racing and Demolition Exclusion), coverage does not apply to any vehicle operated in, or practicing for, any prearranged or organized racing, speed contest, or demolition contest.",
+    "expected_clause_ids": ["9.1.1"],
+    "expected_document_ids": ["AUTO_POL_008"],
+    "is_out_of_domain": false
+  },
+  {
+    "query_id": "EVAL-008",
+    "ac_reference": "AC-02",
+    "question": "Under what condition is interior water damage covered following a windstorm under commercial property insurance?",
+    "reference_answer": "Under Commercial Property Multi-Peril Policy 2024, Clause 10.1.2 (Windstorm and Hail Damage), interior damage is covered only if the roof or walls first sustain exterior damage created by the direct force of wind or hail.",
+    "expected_clause_ids": ["10.1.2"],
+    "expected_document_ids": ["PROP_POL_001"],
+    "is_out_of_domain": false
+  },
+  {
+    "query_id": "EVAL-009",
+    "ac_reference": "AC-02",
+    "question": "What is the sublimit and deductible for sump pump overflow and sewer backup?",
+    "reference_answer": "Under Clause 11.1.1 (Sump Pump Overflow and Sewer Backup), coverage pays up to the endorsed sublimit of $25,000 for direct physical loss, subject to a $1,000 deductible.",
+    "expected_clause_ids": ["11.1.1"],
+    "expected_document_ids": ["PROP_POL_002"],
+    "is_out_of_domain": false
+  },
+  {
+    "query_id": "EVAL-010",
+    "ac_reference": "AC-07",
+    "question": "How long is the waiting period deductible for business income interruption losses, and what documents are required?",
+    "reference_answer": "Under Clause 12.1.1 (Actual Loss Sustained During Period of Restoration), a 72-hour waiting period deductible applies before income loss calculation commences. Required documents include audited 24 months P&L statements, monthly business income reports, and utility shutdown records.",
+    "expected_clause_ids": ["12.1.1"],
+    "expected_document_ids": ["PROP_POL_003"],
+    "is_out_of_domain": false
+  },
+  {
+    "query_id": "EVAL-011",
+    "ac_reference": "AC-05",
+    "question": "Are foundation cracks caused by earthquake earth movement covered under the basic commercial property policy?",
+    "reference_answer": "No. Under Clause 13.1.1 (Earth Movement and Subsidence Exclusion), loss caused directly or indirectly by earthquake, landslide, mine subsidence, or earth shifting is strictly excluded under anti-concurrent causation language.",
+    "expected_clause_ids": ["13.1.1"],
+    "expected_document_ids": ["PROP_POL_004"],
+    "is_out_of_domain": false
+  },
+  {
+    "query_id": "EVAL-012",
+    "ac_reference": "AC-02",
+    "question": "What is the maximum aggregate annual payout for mold and fungi remediation resulting from a covered pipe break?",
+    "reference_answer": "Under Clause 15.1.1 (Limited Fungi and Mold Cleanup Extension), coverage is capped at a maximum of $15,000 in the annual aggregate, provided the mold is the direct result of a sudden water pipe discharge within the last 14 days.",
+    "expected_clause_ids": ["15.1.1"],
+    "expected_document_ids": ["PROP_POL_006"],
+    "is_out_of_domain": false
+  },
+  {
+    "query_id": "EVAL-013",
+    "ac_reference": "AC-02",
+    "question": "What condition must homeowners maintain regarding building heat to receive coverage for frozen plumbing pipes?",
+    "reference_answer": "Under Residential Homeowners HO-3 Policy, Clause 16.1.1 (Coverage A - Sudden Pipe Freeze and Discharge), the insured must maintain heat at 55 degrees Fahrenheit or higher, or shut off the water supply and drain all systems during extended vacancy exceeding 30 days.",
+    "expected_clause_ids": ["16.1.1"],
+    "expected_document_ids": ["PROP_POL_007"],
+    "is_out_of_domain": false
+  },
+  {
+    "query_id": "EVAL-014",
+    "ac_reference": "AC-02",
+    "question": "What is the lump-sum benefit for a confirmed major myocardial infarction, and what survival period is required?",
+    "reference_answer": "Under Critical Illness Schedule, Clause 19.1.1 (Major Heart Attack), a 100% lump-sum benefit of $50,000 is payable upon confirmed diagnosis with elevated Troponin biomarkers and ECG changes, provided the insured survives for at least 30 days.",
+    "expected_clause_ids": ["19.1.1"],
+    "expected_document_ids": ["HLTH_POL_002"],
+    "is_out_of_domain": false
+  },
+  {
+    "query_id": "EVAL-015",
+    "ac_reference": "AC-02",
+    "question": "How long is the look-back examination period for pre-existing health conditions?",
+    "reference_answer": "Under Clause 20.1.1 (12-Month Look-Back Period Examination), a pre-existing condition is defined as any disease or illness for which medical advice, diagnosis, care, or treatment was received within 12 months prior to enrollment.",
+    "expected_clause_ids": ["20.1.1"],
+    "expected_document_ids": ["HLTH_POL_003"],
+    "is_out_of_domain": false
+  },
+  {
+    "query_id": "EVAL-016",
+    "ac_reference": "AC-06",
+    "question": "What mandatory documents must a claims adjuster collect before releasing an auto total loss settlement check?",
+    "reference_answer": "Under Documentation Checklist CHK-AUTO-01 (Required Total Loss Claim Package), the adjuster must verify: 1) Original Certificate of Title with lien release; 2) Power of Attorney for Title Transfer; 3) All ignition keys; 4) CCC/Mitchell Valuation Report; 5) Sworn Vehicle Condition Questionnaire; 6) Police Report (if on public highway).",
+    "expected_clause_ids": ["CHK-AUTO-01"],
+    "expected_document_ids": ["DOC_CHK_001"],
+    "is_out_of_domain": false
+  },
+  {
+    "query_id": "EVAL-017",
+    "ac_reference": "AC-06",
+    "question": "What specific reports are required to adjudicate a commercial structural fire claim?",
+    "reference_answer": "Under Checklist CHK-PROP-01 (Mandatory Commercial Fire Proof of Loss Checklist), the required documents are: 1) Official Municipal Fire Department Origin & Cause Report; 2) Sworn Statement in Proof of Loss executed within 60 days; 3) Structural engineering damage assessment; 4) Certified itemized inventory of personal property; 5) Utility cutoff confirmations.",
+    "expected_clause_ids": ["CHK-PROP-01"],
+    "expected_document_ids": ["DOC_CHK_002"],
+    "is_out_of_domain": false
+  },
+  {
+    "query_id": "EVAL-018",
+    "ac_reference": "AC-06",
+    "question": "How is vehicle mileage adjustment calculated when determining Actual Cash Value (ACV)?",
+    "reference_answer": "Under Settlement Rule SET-AUTO-01 (Vehicle Depreciation and Mileage Adjustment Schedule), a mileage deduction of $0.15 per mile is applied for all mileage above the standard baseline of 12,000 miles/year against the average of 3 local comparable vehicles.",
+    "expected_clause_ids": ["SET-AUTO-01"],
+    "expected_document_ids": ["SET_RULE_001"],
+    "is_out_of_domain": false
+  },
+  {
+    "query_id": "EVAL-019",
+    "ac_reference": "AC-06",
+    "question": "When can an insured receive the recoverable depreciation holdback in a replacement cost property settlement?",
+    "reference_answer": "Under Settlement Rule SET-PROP-01 (Two-Stage RCV Settlement Calculation), recoverable depreciation holdback is disbursed only after the insured provides contractor completion certificates and paid receipts proving repairs are fully completed within 180 days of loss.",
+    "expected_clause_ids": ["SET-PROP-01"],
+    "expected_document_ids": ["SET_RULE_002"],
+    "is_out_of_domain": false
+  },
+  {
+    "query_id": "EVAL-020",
+    "ac_reference": "AC-06",
+    "question": "What formula is used to calculate the coinsurance penalty for an underinsured property?",
+    "reference_answer": "Under Settlement Rule SET-PROP-02 (Coinsurance Penalty Formula), settlement is calculated as: Settlement = (Did / Should) * Loss - Deductible, where 'Did' is the policy limit and 'Should' is the Coinsurance % (typically 80%) multiplied by the actual replacement value.",
+    "expected_clause_ids": ["SET-PROP-02"],
+    "expected_document_ids": ["SET_RULE_003"],
+    "is_out_of_domain": false
+  },
+  {
+    "query_id": "EVAL-021",
+    "ac_reference": "AC-05",
+    "question": "Is damage to a lunar orbital spacecraft covered under the 2024 commercial auto policy?",
+    "reference_answer": "ABSTENTION: The policy corpus does not provide coverage for aerospace, orbital, or spacecraft vehicles.",
+    "expected_clause_ids": [],
+    "expected_document_ids": [],
+    "is_out_of_domain": true
+  },
+  {
+    "query_id": "EVAL-022",
+    "ac_reference": "AC-05",
+    "question": "Does this policy cover patent infringement damages arising from semiconductor microchip manufacturing?",
+    "reference_answer": "ABSTENTION: Intellectual property and patent infringement liabilities are not covered under property or standard commercial auto wordings.",
+    "expected_clause_ids": [],
+    "expected_document_ids": [],
+    "is_out_of_domain": true
+  }
+]

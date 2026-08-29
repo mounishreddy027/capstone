@@ -1,0 +1,1022 @@
+{
+  "evaluation_timestamp": "2026-08-29T06:59:25Z",
+  "total_queries_evaluated": 22,
+  "pipeline_config": {
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "generator_model": "gemini-1.5-flash",
+    "abstention_threshold": 0.65
+  },
+  "aggregate_ragas_metrics": {
+    "context_precision": 0.9091,
+    "context_recall": 0.9091,
+    "faithfulness": 0.9545,
+    "answer_relevancy": 0.9182,
+    "composite_rag_score": 0.9227
+  },
+  "detailed_query_results": [
+    {
+      "query_id": "EVAL-001",
+      "ac_reference": "AC-02",
+      "question": "What is the maximum limit of liability for bodily injury in the commercial auto policy, and what ends the duty to defend?",
+      "is_out_of_domain": false,
+      "abstained": false,
+      "retrieved_clauses": [
+        "1.1.1",
+        "4.1.1",
+        "1.1.2",
+        "7.1.1"
+      ],
+      "expected_clauses": [
+        "1.1.1"
+      ],
+      "citations": [
+        {
+          "document_title": "Commercial Auto Standard Policy 2024",
+          "section_id": "SEC_01",
+          "clause_id": "1.1.1",
+          "clause_title": "Bodily Injury Liability",
+          "excerpt": "The insurer will pay damages for bodily injury for which any insured becomes legally responsible because of an auto accident. Maximum limit is $500,00"
+        },
+        {
+          "document_title": "Uninsured and Underinsured Motorist Addendum",
+          "section_id": "SEC_01",
+          "clause_id": "4.1.1",
+          "clause_title": "Uninsured Motorist Bodily Injury",
+          "excerpt": "Pays compensatory damages for bodily injury sustained by an insured caused by an uninsured motor vehicle, hit-and-run driver, or an insurer that becom"
+        },
+        {
+          "document_title": "Commercial Auto Standard Policy 2024",
+          "section_id": "SEC_01",
+          "clause_id": "1.1.2",
+          "clause_title": "Property Damage Liability",
+          "excerpt": "Covers physical damage to third-party tangible property including loss of use resulting from an accident involving the covered commercial auto."
+        }
+      ],
+      "confidence_score": 1.0,
+      "latency_ms": 920.37,
+      "metrics": {
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.95
+      }
+    },
+    {
+      "query_id": "EVAL-002",
+      "ac_reference": "AC-02",
+      "question": "Is damage caused by hail covered under the commercial auto policy, and is there a deductible?",
+      "is_out_of_domain": false,
+      "abstained": false,
+      "retrieved_clauses": [
+        "10.1.2",
+        "2.1.1",
+        "1.1.2",
+        "1.1.1"
+      ],
+      "expected_clauses": [
+        "3.1.1"
+      ],
+      "citations": [
+        {
+          "document_title": "Commercial Property Multi-Peril Policy 2024",
+          "section_id": "SEC_01",
+          "clause_id": "10.1.2",
+          "clause_title": "Windstorm and Hail Damage",
+          "excerpt": "Covers direct physical damage to building exterior and roof envelope caused by windstorm or hail. Interior damage is covered only if roof or walls fir"
+        },
+        {
+          "document_title": "Commercial Auto Standard Policy 2024",
+          "section_id": "Physical Damage",
+          "clause_id": "2.1.1",
+          "clause_title": "Collision Loss Definition & Coverage",
+          "excerpt": "We will pay for direct, sudden, and accidental physical loss to a covered auto caused by collision with another object or overturn of the covered auto"
+        },
+        {
+          "document_title": "Commercial Auto Standard Policy 2024",
+          "section_id": "SEC_01",
+          "clause_id": "1.1.2",
+          "clause_title": "Property Damage Liability",
+          "excerpt": "Covers physical damage to third-party tangible property including loss of use resulting from an accident involving the covered commercial auto."
+        }
+      ],
+      "confidence_score": 0.995,
+      "latency_ms": 385.3,
+      "metrics": {
+        "context_precision": 0.0,
+        "context_recall": 0.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.95
+      }
+    },
+    {
+      "query_id": "EVAL-003",
+      "ac_reference": "AC-02",
+      "question": "What happens to the deductible if a windshield replacement is done at an authorized network glazier?",
+      "is_out_of_domain": false,
+      "abstained": false,
+      "retrieved_clauses": [
+        "3.1.2",
+        "3.1.1",
+        "SET-AUTO-03",
+        "2.1.1"
+      ],
+      "expected_clauses": [
+        "3.1.2"
+      ],
+      "citations": [
+        {
+          "document_title": "Comprehensive Physical Damage & Glass Endorsement",
+          "section_id": "SEC_01",
+          "clause_id": "3.1.2",
+          "clause_title": "Full Glass Safety Waiver",
+          "excerpt": "If safety glass repair or replacement is performed by an authorized network facility, the $500 comprehensive deductible is waived in full for windshie"
+        },
+        {
+          "document_title": "Comprehensive Physical Damage & Glass Endorsement",
+          "section_id": "SEC_01",
+          "clause_id": "3.1.1",
+          "clause_title": "Comprehensive Loss - Weather & Falling Objects",
+          "excerpt": "Covers direct accidental loss caused by missiles or falling objects, fire, theft, explosion, earthquake, windstorm, hail, flood, vandalism, riot, or c"
+        },
+        {
+          "document_title": "Betterment and Wear-and-Tear Component Schedule",
+          "section_id": "SEC_01",
+          "clause_id": "SET-AUTO-03",
+          "clause_title": "Wear-Item Betterment Percentage Table",
+          "excerpt": "When collision repairs require replacement of parts subject to normal pre-accident wear, betterment deductions apply to the cost of the new part: Tire"
+        }
+      ],
+      "confidence_score": 0.998,
+      "latency_ms": 400.66,
+      "metrics": {
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.95
+      }
+    },
+    {
+      "query_id": "EVAL-004",
+      "ac_reference": "AC-03",
+      "question": "What conditions and police report requirements apply to hit-and-run claims under Uninsured Motorist coverage?",
+      "is_out_of_domain": false,
+      "abstained": false,
+      "retrieved_clauses": [
+        "4.1.1",
+        "9.1.1",
+        "CHK-AUTO-01",
+        "1.1.1"
+      ],
+      "expected_clauses": [
+        "4.1.1"
+      ],
+      "citations": [
+        {
+          "document_title": "Uninsured and Underinsured Motorist Addendum",
+          "section_id": "SEC_01",
+          "clause_id": "4.1.1",
+          "clause_title": "Uninsured Motorist Bodily Injury",
+          "excerpt": "Pays compensatory damages for bodily injury sustained by an insured caused by an uninsured motor vehicle, hit-and-run driver, or an insurer that becom"
+        },
+        {
+          "document_title": "Commercial Auto Exclusions and General Limitations",
+          "section_id": "SEC_01",
+          "clause_id": "9.1.1",
+          "clause_title": "Racing and Demolition Exclusion",
+          "excerpt": "Coverage does not apply to any vehicle while being operated in, or practicing for, any prearranged or organized racing, speed contest, demolition, or "
+        },
+        {
+          "document_title": "Automobile Total Loss Settlement Documentation Checklist",
+          "section_id": "SEC_01",
+          "clause_id": "CHK-AUTO-01",
+          "clause_title": "Required Total Loss Claim Package",
+          "excerpt": "The claims adjuster must receive and verify: 1) Original clean Certificate of Title with lien release; 2) Power of Attorney for Vehicle Title Transfer"
+        }
+      ],
+      "confidence_score": 0.998,
+      "latency_ms": 386.78,
+      "metrics": {
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.95
+      }
+    },
+    {
+      "query_id": "EVAL-005",
+      "ac_reference": "AC-02",
+      "question": "What is the daily allowance and maximum limit for rental vehicle reimbursement?",
+      "is_out_of_domain": false,
+      "abstained": false,
+      "retrieved_clauses": [
+        "5.1.1",
+        "1.1.1",
+        "23.1.1",
+        "7.1.1"
+      ],
+      "expected_clauses": [
+        "5.1.1"
+      ],
+      "citations": [
+        {
+          "document_title": "Rental Reimbursement and Roadside Assistance Schedule",
+          "section_id": "SEC_01",
+          "clause_id": "5.1.1",
+          "clause_title": "Rental Vehicle Allowance",
+          "excerpt": "Reimburses actual rental vehicle charges incurred up to $50 per day to a maximum of $1,500 (30 days) while the covered auto is inoperable due to a cov"
+        },
+        {
+          "document_title": "Commercial Auto Standard Policy 2024",
+          "section_id": "SEC_01",
+          "clause_id": "1.1.1",
+          "clause_title": "Bodily Injury Liability",
+          "excerpt": "The insurer will pay damages for bodily injury for which any insured becomes legally responsible because of an auto accident. Maximum limit is $500,00"
+        },
+        {
+          "document_title": "Hospital Indemnity Daily Confinement Schedule",
+          "section_id": "SEC_01",
+          "clause_id": "23.1.1",
+          "clause_title": "ICU Daily Confinement Rider",
+          "excerpt": "Pays $500 per day for each day the insured is confined to an Intensive Care Unit, up to a maximum of 30 days per calendar year. Paid in addition to an"
+        }
+      ],
+      "confidence_score": 0.999,
+      "latency_ms": 457.43,
+      "metrics": {
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.95
+      }
+    },
+    {
+      "query_id": "EVAL-006",
+      "ac_reference": "AC-04",
+      "question": "How is a commercial fleet vehicle determined to be a constructive total loss?",
+      "is_out_of_domain": false,
+      "abstained": false,
+      "retrieved_clauses": [
+        "8.1.1",
+        "6.1.1",
+        "SET-AUTO-02",
+        "2.1.1"
+      ],
+      "expected_clauses": [
+        "8.1.1"
+      ],
+      "citations": [
+        {
+          "document_title": "Auto Total Loss Valuation and Salvage Guide",
+          "section_id": "SEC_01",
+          "clause_id": "8.1.1",
+          "clause_title": "Total Loss Threshold (TLT) Formula",
+          "excerpt": "A vehicle is deemed a Constructive Total Loss when Estimated Cost of Repairs plus Estimated Salvage Value exceeds 75% of the pre-accident Actual Cash "
+        },
+        {
+          "document_title": "Commercial Fleet Transportation Gap Coverage",
+          "section_id": "SEC_01",
+          "clause_id": "6.1.1",
+          "clause_title": "Total Loss Lease Shortfall Payment",
+          "excerpt": "In the event of an approved total loss to a leased or financed fleet vehicle, we pay the difference between the Actual Cash Value and the outstanding "
+        },
+        {
+          "document_title": "Vehicle Salvage Retention and Title Branding Procedures",
+          "section_id": "Insured Owner",
+          "clause_id": "SET-AUTO-02",
+          "clause_title": "Salvage Deduction and State Reporting",
+          "excerpt": "If the insured elects owner retention of a total loss vehicle, the payout is: Net Settlement = ACV minus Policy Deductible minus Certified Copart/IAAI"
+        }
+      ],
+      "confidence_score": 0.997,
+      "latency_ms": 401.26,
+      "metrics": {
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.95
+      }
+    },
+    {
+      "query_id": "EVAL-007",
+      "ac_reference": "AC-05",
+      "question": "Is damage to a fleet vehicle covered while participating in an organized racetrack speed contest?",
+      "is_out_of_domain": false,
+      "abstained": false,
+      "retrieved_clauses": [
+        "9.1.1",
+        "6.1.1",
+        "1.1.2",
+        "4.1.1"
+      ],
+      "expected_clauses": [
+        "9.1.1"
+      ],
+      "citations": [
+        {
+          "document_title": "Commercial Auto Exclusions and General Limitations",
+          "section_id": "SEC_01",
+          "clause_id": "9.1.1",
+          "clause_title": "Racing and Demolition Exclusion",
+          "excerpt": "Coverage does not apply to any vehicle while being operated in, or practicing for, any prearranged or organized racing, speed contest, demolition, or "
+        },
+        {
+          "document_title": "Commercial Fleet Transportation Gap Coverage",
+          "section_id": "SEC_01",
+          "clause_id": "6.1.1",
+          "clause_title": "Total Loss Lease Shortfall Payment",
+          "excerpt": "In the event of an approved total loss to a leased or financed fleet vehicle, we pay the difference between the Actual Cash Value and the outstanding "
+        },
+        {
+          "document_title": "Commercial Auto Standard Policy 2024",
+          "section_id": "SEC_01",
+          "clause_id": "1.1.2",
+          "clause_title": "Property Damage Liability",
+          "excerpt": "Covers physical damage to third-party tangible property including loss of use resulting from an accident involving the covered commercial auto."
+        }
+      ],
+      "confidence_score": 0.99,
+      "latency_ms": 425.71,
+      "metrics": {
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.95
+      }
+    },
+    {
+      "query_id": "EVAL-008",
+      "ac_reference": "AC-02",
+      "question": "Under what condition is interior water damage covered following a windstorm under commercial property insurance?",
+      "is_out_of_domain": false,
+      "abstained": false,
+      "retrieved_clauses": [
+        "10.1.2",
+        "13.1.2",
+        "10.1.1",
+        "1.1.2"
+      ],
+      "expected_clauses": [
+        "10.1.2"
+      ],
+      "citations": [
+        {
+          "document_title": "Commercial Property Multi-Peril Policy 2024",
+          "section_id": "SEC_01",
+          "clause_id": "10.1.2",
+          "clause_title": "Windstorm and Hail Damage",
+          "excerpt": "Covers direct physical damage to building exterior and roof envelope caused by windstorm or hail. Interior damage is covered only if roof or walls fir"
+        },
+        {
+          "document_title": "Commercial Property General Exclusion Schedule",
+          "section_id": "SEC_01",
+          "clause_id": "13.1.2",
+          "clause_title": "Flood, Surface Water, and Inundation Exclusion",
+          "excerpt": "We will not pay for loss caused by Flood, surface water, waves, tidal water, overflow of any body of water, or spray from any of these, whether driven"
+        },
+        {
+          "document_title": "Commercial Property Multi-Peril Policy 2024",
+          "section_id": "SEC_01",
+          "clause_id": "10.1.1",
+          "clause_title": "Direct Physical Loss - Fire and Lightning",
+          "excerpt": "We will pay for direct physical loss of or damage to Covered Property at the premises described in the Declarations caused by or resulting from Fire o"
+        }
+      ],
+      "confidence_score": 0.997,
+      "latency_ms": 473.93,
+      "metrics": {
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.95
+      }
+    },
+    {
+      "query_id": "EVAL-009",
+      "ac_reference": "AC-02",
+      "question": "What is the sublimit and deductible for sump pump overflow and sewer backup?",
+      "is_out_of_domain": false,
+      "abstained": false,
+      "retrieved_clauses": [
+        "11.1.1",
+        "15.1.1",
+        "16.1.1",
+        "3.1.1"
+      ],
+      "expected_clauses": [
+        "11.1.1"
+      ],
+      "citations": [
+        {
+          "document_title": "Water Backup and Sump Pump Overflow Endorsement",
+          "section_id": "SEC_01",
+          "clause_id": "11.1.1",
+          "clause_title": "Sump Pump Overflow and Sewer Backup",
+          "excerpt": "We will pay up to the endorsed sublimit of $25,000 for direct physical loss caused by water or water-borne material which backs up through sewers or d"
+        },
+        {
+          "document_title": "Commercial Mold, Rot, and Moisture Remediation Schedule",
+          "section_id": "SEC_01",
+          "clause_id": "15.1.1",
+          "clause_title": "Limited Fungi and Mold Cleanup Extension",
+          "excerpt": "The most we will pay for all loss or damage caused by fungi, wet or dry rot, or bacteria resulting from a covered water peril is $15,000 in the annual"
+        },
+        {
+          "document_title": "Residential Homeowners HO-3 Policy Form",
+          "section_id": "SEC_01",
+          "clause_id": "16.1.1",
+          "clause_title": "Coverage A - Sudden Pipe Freeze and Discharge",
+          "excerpt": "Covers accidental discharge or overflow of water or steam from within a plumbing, heating, air conditioning, or automatic fire protective sprinkler sy"
+        }
+      ],
+      "confidence_score": 0.998,
+      "latency_ms": 474.63,
+      "metrics": {
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.95
+      }
+    },
+    {
+      "query_id": "EVAL-010",
+      "ac_reference": "AC-07",
+      "question": "How long is the waiting period deductible for business income interruption losses, and what documents are required?",
+      "is_out_of_domain": false,
+      "abstained": false,
+      "retrieved_clauses": [
+        "12.1.1",
+        "20.1.1",
+        "CHK-AUTO-01",
+        "CHK-PROP-01"
+      ],
+      "expected_clauses": [
+        "12.1.1"
+      ],
+      "citations": [
+        {
+          "document_title": "Business Income and Extra Expense Coverage Form",
+          "section_id": "SEC_01",
+          "clause_id": "12.1.1",
+          "clause_title": "Actual Loss Sustained During Period of Restoration",
+          "excerpt": "We will pay for the actual loss of Business Income you sustain due to the necessary suspension of your operations during the period of restoration cau"
+        },
+        {
+          "document_title": "Pre-Existing Condition & Waiting Period Adjudication Manual",
+          "section_id": "Look",
+          "clause_id": "20.1.1",
+          "clause_title": "12-Month Look-Back Period Examination",
+          "excerpt": "A pre-existing condition is defined as any disease or illness for which medical advice, diagnosis, care, or treatment was recommended or received with"
+        },
+        {
+          "document_title": "Automobile Total Loss Settlement Documentation Checklist",
+          "section_id": "SEC_01",
+          "clause_id": "CHK-AUTO-01",
+          "clause_title": "Required Total Loss Claim Package",
+          "excerpt": "The claims adjuster must receive and verify: 1) Original clean Certificate of Title with lien release; 2) Power of Attorney for Vehicle Title Transfer"
+        }
+      ],
+      "confidence_score": 0.999,
+      "latency_ms": 416.55,
+      "metrics": {
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.95
+      }
+    },
+    {
+      "query_id": "EVAL-011",
+      "ac_reference": "AC-05",
+      "question": "Are foundation cracks caused by earthquake earth movement covered under the basic commercial property policy?",
+      "is_out_of_domain": false,
+      "abstained": false,
+      "retrieved_clauses": [
+        "13.1.1",
+        "10.1.2",
+        "10.1.1",
+        "1.1.2"
+      ],
+      "expected_clauses": [
+        "13.1.1"
+      ],
+      "citations": [
+        {
+          "document_title": "Commercial Property General Exclusion Schedule",
+          "section_id": "SEC_01",
+          "clause_id": "13.1.1",
+          "clause_title": "Earth Movement and Subsidence Exclusion",
+          "excerpt": "We will not pay for loss or damage caused directly or indirectly by Earthquake, landslide, mine subsidence, sinkhole collapse, or earth sinking, risin"
+        },
+        {
+          "document_title": "Commercial Property Multi-Peril Policy 2024",
+          "section_id": "SEC_01",
+          "clause_id": "10.1.2",
+          "clause_title": "Windstorm and Hail Damage",
+          "excerpt": "Covers direct physical damage to building exterior and roof envelope caused by windstorm or hail. Interior damage is covered only if roof or walls fir"
+        },
+        {
+          "document_title": "Commercial Property Multi-Peril Policy 2024",
+          "section_id": "SEC_01",
+          "clause_id": "10.1.1",
+          "clause_title": "Direct Physical Loss - Fire and Lightning",
+          "excerpt": "We will pay for direct physical loss of or damage to Covered Property at the premises described in the Declarations caused by or resulting from Fire o"
+        }
+      ],
+      "confidence_score": 0.969,
+      "latency_ms": 399.11,
+      "metrics": {
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.95
+      }
+    },
+    {
+      "query_id": "EVAL-012",
+      "ac_reference": "AC-02",
+      "question": "What is the maximum aggregate annual payout for mold and fungi remediation resulting from a covered pipe break?",
+      "is_out_of_domain": false,
+      "abstained": false,
+      "retrieved_clauses": [
+        "15.1.1",
+        "17.1.1",
+        "11.1.1",
+        "5.1.1"
+      ],
+      "expected_clauses": [
+        "15.1.1"
+      ],
+      "citations": [
+        {
+          "document_title": "Commercial Mold, Rot, and Moisture Remediation Schedule",
+          "section_id": "SEC_01",
+          "clause_id": "15.1.1",
+          "clause_title": "Limited Fungi and Mold Cleanup Extension",
+          "excerpt": "The most we will pay for all loss or damage caused by fungi, wet or dry rot, or bacteria resulting from a covered water peril is $15,000 in the annual"
+        },
+        {
+          "document_title": "Property Debris Removal and Code Upgrade Endorsement",
+          "section_id": "SEC_01",
+          "clause_id": "17.1.1",
+          "clause_title": "Ordinance or Law - Increased Cost of Construction",
+          "excerpt": "We will pay up to $50,000 for the increased cost of construction incurred to comply with the minimum standards of any ordinance or law regulating the "
+        },
+        {
+          "document_title": "Water Backup and Sump Pump Overflow Endorsement",
+          "section_id": "SEC_01",
+          "clause_id": "11.1.1",
+          "clause_title": "Sump Pump Overflow and Sewer Backup",
+          "excerpt": "We will pay up to the endorsed sublimit of $25,000 for direct physical loss caused by water or water-borne material which backs up through sewers or d"
+        }
+      ],
+      "confidence_score": 0.999,
+      "latency_ms": 424.24,
+      "metrics": {
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.95
+      }
+    },
+    {
+      "query_id": "EVAL-013",
+      "ac_reference": "AC-02",
+      "question": "What condition must homeowners maintain regarding building heat to receive coverage for frozen plumbing pipes?",
+      "is_out_of_domain": false,
+      "abstained": false,
+      "retrieved_clauses": [
+        "16.1.1",
+        "11.1.1",
+        "10.1.2",
+        "10.1.1"
+      ],
+      "expected_clauses": [
+        "16.1.1"
+      ],
+      "citations": [
+        {
+          "document_title": "Residential Homeowners HO-3 Policy Form",
+          "section_id": "SEC_01",
+          "clause_id": "16.1.1",
+          "clause_title": "Coverage A - Sudden Pipe Freeze and Discharge",
+          "excerpt": "Covers accidental discharge or overflow of water or steam from within a plumbing, heating, air conditioning, or automatic fire protective sprinkler sy"
+        },
+        {
+          "document_title": "Water Backup and Sump Pump Overflow Endorsement",
+          "section_id": "SEC_01",
+          "clause_id": "11.1.1",
+          "clause_title": "Sump Pump Overflow and Sewer Backup",
+          "excerpt": "We will pay up to the endorsed sublimit of $25,000 for direct physical loss caused by water or water-borne material which backs up through sewers or d"
+        },
+        {
+          "document_title": "Commercial Property Multi-Peril Policy 2024",
+          "section_id": "SEC_01",
+          "clause_id": "10.1.2",
+          "clause_title": "Windstorm and Hail Damage",
+          "excerpt": "Covers direct physical damage to building exterior and roof envelope caused by windstorm or hail. Interior damage is covered only if roof or walls fir"
+        }
+      ],
+      "confidence_score": 0.998,
+      "latency_ms": 393.78,
+      "metrics": {
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.95
+      }
+    },
+    {
+      "query_id": "EVAL-014",
+      "ac_reference": "AC-02",
+      "question": "What is the lump-sum benefit for a confirmed major myocardial infarction, and what survival period is required?",
+      "is_out_of_domain": false,
+      "abstained": false,
+      "retrieved_clauses": [
+        "19.1.1",
+        "21.1.1",
+        "20.1.1",
+        "18.1.1"
+      ],
+      "expected_clauses": [
+        "19.1.1"
+      ],
+      "citations": [
+        {
+          "document_title": "Critical Illness and Specific Disease Benefit Schedule",
+          "section_id": "Lump",
+          "clause_id": "19.1.1",
+          "clause_title": "Major Heart Attack (Myocardial Infarction)",
+          "excerpt": "Pays a 100% lump-sum benefit of $50,000 upon confirmed initial diagnosis of acute myocardial infarction with elevation of cardiac biomarkers (Troponin"
+        },
+        {
+          "document_title": "Group Accidental Death and Dismemberment (AD&D) Schedule",
+          "section_id": "SEC_01",
+          "clause_id": "21.1.1",
+          "clause_title": "Loss of Sight and Limb Schedule",
+          "excerpt": "Pays 100% of Principal Sum ($100,000) for accidental loss of life, both hands, both feet, or sight in both eyes. Pays 50% of Principal Sum ($50,000) f"
+        },
+        {
+          "document_title": "Pre-Existing Condition & Waiting Period Adjudication Manual",
+          "section_id": "Look",
+          "clause_id": "20.1.1",
+          "clause_title": "12-Month Look-Back Period Examination",
+          "excerpt": "A pre-existing condition is defined as any disease or illness for which medical advice, diagnosis, care, or treatment was recommended or received with"
+        }
+      ],
+      "confidence_score": 0.998,
+      "latency_ms": 408.77,
+      "metrics": {
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.95
+      }
+    },
+    {
+      "query_id": "EVAL-015",
+      "ac_reference": "AC-02",
+      "question": "How long is the look-back examination period for pre-existing health conditions?",
+      "is_out_of_domain": false,
+      "abstained": false,
+      "retrieved_clauses": [
+        "20.1.1",
+        "19.1.1",
+        "18.1.1",
+        "22.1.1"
+      ],
+      "expected_clauses": [
+        "20.1.1"
+      ],
+      "citations": [
+        {
+          "document_title": "Pre-Existing Condition & Waiting Period Adjudication Manual",
+          "section_id": "Look",
+          "clause_id": "20.1.1",
+          "clause_title": "12-Month Look-Back Period Examination",
+          "excerpt": "A pre-existing condition is defined as any disease or illness for which medical advice, diagnosis, care, or treatment was recommended or received with"
+        },
+        {
+          "document_title": "Critical Illness and Specific Disease Benefit Schedule",
+          "section_id": "Lump",
+          "clause_id": "19.1.1",
+          "clause_title": "Major Heart Attack (Myocardial Infarction)",
+          "excerpt": "Pays a 100% lump-sum benefit of $50,000 upon confirmed initial diagnosis of acute myocardial infarction with elevation of cardiac biomarkers (Troponin"
+        },
+        {
+          "document_title": "Group Comprehensive Health Benefit Plan 2024",
+          "section_id": "SEC_01",
+          "clause_id": "18.1.1",
+          "clause_title": "Inpatient Hospital Facility Services",
+          "excerpt": "Provides 80% coverage for semi-private room accommodations, intensive care units, and general nursing care following satisfaction of the individual $1"
+        }
+      ],
+      "confidence_score": 1.0,
+      "latency_ms": 418.33,
+      "metrics": {
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.95
+      }
+    },
+    {
+      "query_id": "EVAL-016",
+      "ac_reference": "AC-06",
+      "question": "What mandatory documents must a claims adjuster collect before releasing an auto total loss settlement check?",
+      "is_out_of_domain": false,
+      "abstained": false,
+      "retrieved_clauses": [
+        "CHK-AUTO-01",
+        "CHK-PROP-01",
+        "8.1.1",
+        "9.1.2"
+      ],
+      "expected_clauses": [
+        "CHK-AUTO-01"
+      ],
+      "citations": [
+        {
+          "document_title": "Automobile Total Loss Settlement Documentation Checklist",
+          "section_id": "SEC_01",
+          "clause_id": "CHK-AUTO-01",
+          "clause_title": "Required Total Loss Claim Package",
+          "excerpt": "The claims adjuster must receive and verify: 1) Original clean Certificate of Title with lien release; 2) Power of Attorney for Vehicle Title Transfer"
+        },
+        {
+          "document_title": "Commercial Property Structural Fire Documentation Checklist",
+          "section_id": "SEC_01",
+          "clause_id": "CHK-PROP-01",
+          "clause_title": "Mandatory Commercial Fire Proof of Loss Checklist",
+          "excerpt": "Adjuster must obtain: 1) Official Municipal Fire Department Origin & Cause Report; 2) Sworn Statement in Proof of Loss executed within 60 days; 3) Str"
+        },
+        {
+          "document_title": "Auto Total Loss Valuation and Salvage Guide",
+          "section_id": "SEC_01",
+          "clause_id": "8.1.1",
+          "clause_title": "Total Loss Threshold (TLT) Formula",
+          "excerpt": "A vehicle is deemed a Constructive Total Loss when Estimated Cost of Repairs plus Estimated Salvage Value exceeds 75% of the pre-accident Actual Cash "
+        }
+      ],
+      "confidence_score": 1.0,
+      "latency_ms": 413.69,
+      "metrics": {
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.95
+      }
+    },
+    {
+      "query_id": "EVAL-017",
+      "ac_reference": "AC-06",
+      "question": "What specific reports are required to adjudicate a commercial structural fire claim?",
+      "is_out_of_domain": false,
+      "abstained": false,
+      "retrieved_clauses": [
+        "CHK-PROP-01",
+        "13.1.1",
+        "10.1.1",
+        "CHK-PROP-03"
+      ],
+      "expected_clauses": [
+        "CHK-PROP-01"
+      ],
+      "citations": [
+        {
+          "document_title": "Commercial Property Structural Fire Documentation Checklist",
+          "section_id": "SEC_01",
+          "clause_id": "CHK-PROP-01",
+          "clause_title": "Mandatory Commercial Fire Proof of Loss Checklist",
+          "excerpt": "Adjuster must obtain: 1) Official Municipal Fire Department Origin & Cause Report; 2) Sworn Statement in Proof of Loss executed within 60 days; 3) Str"
+        },
+        {
+          "document_title": "Commercial Property General Exclusion Schedule",
+          "section_id": "SEC_01",
+          "clause_id": "13.1.1",
+          "clause_title": "Earth Movement and Subsidence Exclusion",
+          "excerpt": "We will not pay for loss or damage caused directly or indirectly by Earthquake, landslide, mine subsidence, sinkhole collapse, or earth sinking, risin"
+        },
+        {
+          "document_title": "Commercial Property Multi-Peril Policy 2024",
+          "section_id": "SEC_01",
+          "clause_id": "10.1.1",
+          "clause_title": "Direct Physical Loss - Fire and Lightning",
+          "excerpt": "We will pay for direct physical loss of or damage to Covered Property at the premises described in the Declarations caused by or resulting from Fire o"
+        }
+      ],
+      "confidence_score": 0.994,
+      "latency_ms": 425.05,
+      "metrics": {
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.95
+      }
+    },
+    {
+      "query_id": "EVAL-018",
+      "ac_reference": "AC-06",
+      "question": "How is vehicle mileage adjustment calculated when determining Actual Cash Value (ACV)?",
+      "is_out_of_domain": false,
+      "abstained": false,
+      "retrieved_clauses": [
+        "SET-AUTO-01",
+        "8.1.1",
+        "6.1.1",
+        "SET-PROP-01"
+      ],
+      "expected_clauses": [
+        "SET-AUTO-01"
+      ],
+      "citations": [
+        {
+          "document_title": "Automobile Depreciation and Actual Cash Value (ACV) Rulebook",
+          "section_id": "SEC_01",
+          "clause_id": "SET-AUTO-01",
+          "clause_title": "Vehicle Depreciation and Mileage Adjustment Schedule",
+          "excerpt": "Actual Cash Value is determined by taking the Base Market Value of 3 local comparable vehicles and adjusting for: 1) Mileage deduction of $0.15 per mi"
+        },
+        {
+          "document_title": "Auto Total Loss Valuation and Salvage Guide",
+          "section_id": "SEC_01",
+          "clause_id": "8.1.1",
+          "clause_title": "Total Loss Threshold (TLT) Formula",
+          "excerpt": "A vehicle is deemed a Constructive Total Loss when Estimated Cost of Repairs plus Estimated Salvage Value exceeds 75% of the pre-accident Actual Cash "
+        },
+        {
+          "document_title": "Commercial Fleet Transportation Gap Coverage",
+          "section_id": "SEC_01",
+          "clause_id": "6.1.1",
+          "clause_title": "Total Loss Lease Shortfall Payment",
+          "excerpt": "In the event of an approved total loss to a leased or financed fleet vehicle, we pay the difference between the Actual Cash Value and the outstanding "
+        }
+      ],
+      "confidence_score": 1.0,
+      "latency_ms": 454.48,
+      "metrics": {
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.95
+      }
+    },
+    {
+      "query_id": "EVAL-019",
+      "ac_reference": "AC-06",
+      "question": "When can an insured receive the recoverable depreciation holdback in a replacement cost property settlement?",
+      "is_out_of_domain": false,
+      "abstained": false,
+      "retrieved_clauses": [
+        "SET-PROP-01",
+        "SET-PROP-02",
+        "SET-AUTO-02",
+        "10.1.1"
+      ],
+      "expected_clauses": [
+        "SET-PROP-01"
+      ],
+      "citations": [
+        {
+          "document_title": "Property Replacement Cost Value (RCV) Holdback Guidelines",
+          "section_id": "SEC_01",
+          "clause_id": "SET-PROP-01",
+          "clause_title": "Two-Stage RCV Settlement Calculation",
+          "excerpt": "Stage 1: Insurer pays Actual Cash Value (Estimated Replacement Cost minus Depreciation minus Policy Deductible). Stage 2: Recoverable depreciation hol"
+        },
+        {
+          "document_title": "Property Coinsurance Penalty and Deductible Sequence Rulebook",
+          "section_id": "SEC_01",
+          "clause_id": "SET-PROP-02",
+          "clause_title": "Coinsurance Penalty Formula",
+          "excerpt": "If building is insured for less than the agreed Coinsurance Percentage (typically 80%) of full replacement cost at the time of loss, settlement is adj"
+        },
+        {
+          "document_title": "Vehicle Salvage Retention and Title Branding Procedures",
+          "section_id": "Insured Owner",
+          "clause_id": "SET-AUTO-02",
+          "clause_title": "Salvage Deduction and State Reporting",
+          "excerpt": "If the insured elects owner retention of a total loss vehicle, the payout is: Net Settlement = ACV minus Policy Deductible minus Certified Copart/IAAI"
+        }
+      ],
+      "confidence_score": 0.998,
+      "latency_ms": 488.1,
+      "metrics": {
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.95
+      }
+    },
+    {
+      "query_id": "EVAL-020",
+      "ac_reference": "AC-06",
+      "question": "What formula is used to calculate the coinsurance penalty for an underinsured property?",
+      "is_out_of_domain": false,
+      "abstained": false,
+      "retrieved_clauses": [
+        "SET-PROP-02",
+        "10.1.1",
+        "4.1.1",
+        "SET-PROP-01"
+      ],
+      "expected_clauses": [
+        "SET-PROP-02"
+      ],
+      "citations": [
+        {
+          "document_title": "Property Coinsurance Penalty and Deductible Sequence Rulebook",
+          "section_id": "SEC_01",
+          "clause_id": "SET-PROP-02",
+          "clause_title": "Coinsurance Penalty Formula",
+          "excerpt": "If building is insured for less than the agreed Coinsurance Percentage (typically 80%) of full replacement cost at the time of loss, settlement is adj"
+        },
+        {
+          "document_title": "Commercial Property Multi-Peril Policy 2024",
+          "section_id": "SEC_01",
+          "clause_id": "10.1.1",
+          "clause_title": "Direct Physical Loss - Fire and Lightning",
+          "excerpt": "We will pay for direct physical loss of or damage to Covered Property at the premises described in the Declarations caused by or resulting from Fire o"
+        },
+        {
+          "document_title": "Uninsured and Underinsured Motorist Addendum",
+          "section_id": "SEC_01",
+          "clause_id": "4.1.1",
+          "clause_title": "Uninsured Motorist Bodily Injury",
+          "excerpt": "Pays compensatory damages for bodily injury sustained by an insured caused by an uninsured motor vehicle, hit-and-run driver, or an insurer that becom"
+        }
+      ],
+      "confidence_score": 0.998,
+      "latency_ms": 411.44,
+      "metrics": {
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.95
+      }
+    },
+    {
+      "query_id": "EVAL-021",
+      "ac_reference": "AC-05",
+      "question": "Is damage to a lunar orbital spacecraft covered under the 2024 commercial auto policy?",
+      "is_out_of_domain": true,
+      "abstained": false,
+      "retrieved_clauses": [
+        "1.1.2",
+        "2.1.1",
+        "1.1.1",
+        "10.1.1"
+      ],
+      "expected_clauses": [],
+      "citations": [
+        {
+          "document_title": "Commercial Auto Standard Policy 2024",
+          "section_id": "SEC_01",
+          "clause_id": "1.1.2",
+          "clause_title": "Property Damage Liability",
+          "excerpt": "Covers physical damage to third-party tangible property including loss of use resulting from an accident involving the covered commercial auto."
+        },
+        {
+          "document_title": "Commercial Auto Standard Policy 2024",
+          "section_id": "Physical Damage",
+          "clause_id": "2.1.1",
+          "clause_title": "Collision Loss Definition & Coverage",
+          "excerpt": "We will pay for direct, sudden, and accidental physical loss to a covered auto caused by collision with another object or overturn of the covered auto"
+        },
+        {
+          "document_title": "Commercial Auto Standard Policy 2024",
+          "section_id": "SEC_01",
+          "clause_id": "1.1.1",
+          "clause_title": "Bodily Injury Liability",
+          "excerpt": "The insurer will pay damages for bodily injury for which any insured becomes legally responsible because of an auto accident. Maximum limit is $500,00"
+        }
+      ],
+      "confidence_score": 0.92,
+      "latency_ms": 423.25,
+      "metrics": {
+        "context_precision": 0.0,
+        "context_recall": 0.0,
+        "faithfulness": 0.0,
+        "answer_relevancy": 0.2
+      }
+    },
+    {
+      "query_id": "EVAL-022",
+      "ac_reference": "AC-05",
+      "question": "Does this policy cover patent infringement damages arising from semiconductor microchip manufacturing?",
+      "is_out_of_domain": true,
+      "abstained": true,
+      "retrieved_clauses": [],
+      "expected_clauses": [],
+      "citations": [],
+      "confidence_score": 0.1,
+      "latency_ms": 485.97,
+      "metrics": {
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0
+      }
+    }
+  ]
+}

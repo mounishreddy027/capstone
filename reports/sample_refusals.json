@@ -1,0 +1,14 @@
+{
+  "query": "Is damage caused by Martian meteorites covered under the basic commercial auto policy?",
+  "response": {
+    "answer_text": "I am unable to answer this question because the provided policy corpus does not contain applicable clauses or adjudication rules for this scenario. Please consult the underwriting department or primary policy binder.",
+    "applicable_clauses": [],
+    "coverage_conditions": [],
+    "required_documentation": [],
+    "citations": [],
+    "confidence_score": 0.1,
+    "abstention_flag": true,
+    "conflict_notes": "Retrieval confidence score (0.39) below minimum safety threshold (0.65).",
+    "disclaimer": "Disclaimer: Informational decision support only. Does not constitute binding legal, claims, or financial advice."
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "document_id": "AUTO_POL_008",
+  "title": "Commercial Auto Exclusions and General Limitations",
+  "document_type": "exclusion_schedule",
+  "coverage_category": "Auto",
+  "effective_date": "2024-01-01",
+  "version": "1.5",
+  "sections": [
+    {
+      "section_id": "SEC_01",
+      "title": "General Auto Exclusions",
+      "description": "Non-covered auto use cases and hazards.",
+      "clauses": [
+        {
+          "clause_id": "9.1.1",
+          "title": "Racing and Demolition Exclusion",
+          "text": "Coverage does not apply to any vehicle while being operated in, or practicing for, any prearranged or organized racing, speed contest, demolition, or stunting contest.",
+          "conditions": [
+            "Enforceable across all physical damage and liability coverages"
+          ],
+          "exclusions": [
+            "All claims occurring on tracks, speedways, or designated racing facilities"
+          ],
+          "required_docs": [
+            "Incident location report",
+            "Police investigation summary",
+            "Social media / eyewitness corroboration"
+          ],
+          "settlement_rule": "Strict claim declination."
+        },
+        {
+          "clause_id": "9.1.2",
+          "title": "Unlisted Driver and Revoked License Exclusion",
+          "text": "No coverage is provided under any section of this policy while a covered vehicle is operated by any individual whose driver license is suspended, expired, or revoked at the time of loss.",
+          "conditions": [
+            "Verified against state department of motor vehicles records"
+          ],
+          "exclusions": [
+            "Inadvertent permissive use without reasonable inquiry into driver licensing status"
+          ],
+          "required_docs": [
+            "State certified DMV driving history record on date of loss"
+          ],
+          "settlement_rule": "Total claim denial and reservation of rights."
+        }
+      ]
+    }
+  ]
+}

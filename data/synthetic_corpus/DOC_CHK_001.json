@@ -1,0 +1,34 @@
+{
+  "document_id": "DOC_CHK_001",
+  "title": "Automobile Total Loss Settlement Documentation Checklist",
+  "document_type": "checklist",
+  "coverage_category": "Auto",
+  "effective_date": "2024-01-01",
+  "version": "2.1",
+  "sections": [
+    {
+      "section_id": "SEC_01",
+      "title": "Mandatory Total Loss Claims Files",
+      "description": "Required documents before total loss settlement check disbursement.",
+      "clauses": [
+        {
+          "clause_id": "CHK-AUTO-01",
+          "title": "Required Total Loss Claim Package",
+          "text": "The claims adjuster must receive and verify: 1) Original clean Certificate of Title with lien release; 2) Power of Attorney for Vehicle Title Transfer; 3) All sets of vehicle ignition keys; 4) Market Valuation Report from CCC/Mitchell; 5) Sworn Vehicle Condition Questionnaire; 6) Police Report (if collision occurred on public highway).",
+          "conditions": [
+            "All documents must be signed by registered owner matching policy declarations"
+          ],
+          "exclusions": [
+            "Settlement disbursement prohibited if title has undisclosed salvage or rebuilt branding"
+          ],
+          "required_docs": [
+            "State Certificate of Title",
+            "Odometer Disclosure Statement",
+            "Lienholder Payoff Letter"
+          ],
+          "settlement_rule": "Final draft release within 48 hours of complete file verification."
+        }
+      ]
+    }
+  ]
+}

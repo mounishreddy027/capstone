@@ -1,0 +1,33 @@
+{
+  "document_id": "SET_RULE_005",
+  "title": "Betterment and Wear-and-Tear Component Schedule",
+  "document_type": "settlement_rules",
+  "coverage_category": "Auto",
+  "effective_date": "2024-01-01",
+  "version": "1.3",
+  "sections": [
+    {
+      "section_id": "SEC_01",
+      "title": "Automotive Betterment Deduction Schedule",
+      "description": "Standard deductions applied when replacing wear parts with new parts during collision repair.",
+      "clauses": [
+        {
+          "clause_id": "SET-AUTO-03",
+          "title": "Wear-Item Betterment Percentage Table",
+          "text": "When collision repairs require replacement of parts subject to normal pre-accident wear, betterment deductions apply to the cost of the new part: Tires (10% per 1/32 inch tread worn); Batteries (25% per year of age); Exhaust Mufflers (20% per year of age); Suspension Struts (15% per 20,000 miles).",
+          "conditions": [
+            "Deduction applies only to the retail price of the replacement part, not to labor hours"
+          ],
+          "exclusions": [
+            "No betterment applied if replacement part is of like kind and quality (LKQ used part) matching pre-loss condition"
+          ],
+          "required_docs": [
+            "Tread depth gauge photo",
+            "Battery manufacture date stamp photo"
+          ],
+          "settlement_rule": "Part Retail Cost * (1 - Betterment Percentage) + 100% Labor Cost."
+        }
+      ]
+    }
+  ]
+}

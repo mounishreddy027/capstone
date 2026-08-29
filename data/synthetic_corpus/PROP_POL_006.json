@@ -1,0 +1,34 @@
+{
+  "document_id": "PROP_POL_006",
+  "title": "Commercial Mold, Rot, and Moisture Remediation Schedule",
+  "document_type": "exclusion_schedule",
+  "coverage_category": "Property",
+  "effective_date": "2024-01-01",
+  "version": "1.3",
+  "sections": [
+    {
+      "section_id": "SEC_01",
+      "title": "Fungi, Wet Rot, and Dry Rot Sublimit",
+      "description": "Strict limitations on biological contaminant remediation.",
+      "clauses": [
+        {
+          "clause_id": "15.1.1",
+          "title": "Limited Fungi and Mold Cleanup Extension",
+          "text": "The most we will pay for all loss or damage caused by fungi, wet or dry rot, or bacteria resulting from a covered water peril is $15,000 in the annual aggregate. This includes testing, remediation, tearing out, and replacement of affected partitions.",
+          "conditions": [
+            "Mold must be the direct result of a sudden and accidental covered water pipe discharge occurring within the last 14 days"
+          ],
+          "exclusions": [
+            "Long-term continuous seepage, chronic pipe leaks, humidity condensation, and foundation water intrusion"
+          ],
+          "required_docs": [
+            "Certified Industrial Hygienist (CIH) spore air-quality report",
+            "Remediation protocol estimate",
+            "Plumber invoice proving sudden pipe rupture"
+          ],
+          "settlement_rule": "Capped at $15,000 maximum aggregate payment."
+        }
+      ]
+    }
+  ]
+}

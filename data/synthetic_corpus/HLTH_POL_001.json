@@ -1,0 +1,36 @@
+{
+  "document_id": "HLTH_POL_001",
+  "title": "Group Comprehensive Health Benefit Plan 2024",
+  "document_type": "policy_wording",
+  "coverage_category": "Health",
+  "effective_date": "2024-01-01",
+  "version": "5.1",
+  "sections": [
+    {
+      "section_id": "SEC_01",
+      "title": "Inpatient Hospitalization & Surgery",
+      "description": "Hospital accommodation and surgical procedure benefits.",
+      "clauses": [
+        {
+          "clause_id": "18.1.1",
+          "title": "Inpatient Hospital Facility Services",
+          "text": "Provides 80% coverage for semi-private room accommodations, intensive care units, and general nursing care following satisfaction of the individual $1,500 annual deductible. Emergency admissions require notification within 48 hours.",
+          "conditions": [
+            "Pre-authorization required for elective non-emergency admissions",
+            "Services rendered at an in-network PPO participating facility"
+          ],
+          "exclusions": [
+            "Private room surcharge unless medically necessary due to contagious isolation",
+            "Personal comfort items (television, telephone charges)"
+          ],
+          "required_docs": [
+            "Itemized UB-04 hospital claim form",
+            "Physician operative notes",
+            "Pre-authorization approval reference code"
+          ],
+          "settlement_rule": "Allowed allowable charge minus $1,500 annual deductible, paid at 80% coinsurance up to $5,000 out-of-pocket maximum."
+        }
+      ]
+    }
+  ]
+}

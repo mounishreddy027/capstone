@@ -1,0 +1,258 @@
+[
+  {
+    "document_id": "AUTO_POL_001",
+    "title": "Commercial Auto Standard Policy 2024",
+    "document_type": "policy_wording",
+    "coverage_category": "Auto",
+    "total_sections": 2,
+    "total_clauses": 3
+  },
+  {
+    "document_id": "AUTO_POL_002",
+    "title": "Comprehensive Physical Damage & Glass Endorsement",
+    "document_type": "policy_wording",
+    "coverage_category": "Auto",
+    "total_sections": 1,
+    "total_clauses": 2
+  },
+  {
+    "document_id": "AUTO_POL_003",
+    "title": "Uninsured and Underinsured Motorist Addendum",
+    "document_type": "policy_wording",
+    "coverage_category": "Auto",
+    "total_sections": 1,
+    "total_clauses": 1
+  },
+  {
+    "document_id": "AUTO_POL_004",
+    "title": "Rental Reimbursement and Roadside Assistance Schedule",
+    "document_type": "policy_wording",
+    "coverage_category": "Auto",
+    "total_sections": 1,
+    "total_clauses": 1
+  },
+  {
+    "document_id": "AUTO_POL_005",
+    "title": "Commercial Fleet Transportation Gap Coverage",
+    "document_type": "policy_wording",
+    "coverage_category": "Auto",
+    "total_sections": 1,
+    "total_clauses": 1
+  },
+  {
+    "document_id": "AUTO_POL_006",
+    "title": "Rideshare and Delivery TNC Endorsement",
+    "document_type": "policy_wording",
+    "coverage_category": "Auto",
+    "total_sections": 1,
+    "total_clauses": 1
+  },
+  {
+    "document_id": "AUTO_POL_007",
+    "title": "Auto Total Loss Valuation and Salvage Guide",
+    "document_type": "claims_manual",
+    "coverage_category": "Auto",
+    "total_sections": 1,
+    "total_clauses": 1
+  },
+  {
+    "document_id": "AUTO_POL_008",
+    "title": "Commercial Auto Exclusions and General Limitations",
+    "document_type": "exclusion_schedule",
+    "coverage_category": "Auto",
+    "total_sections": 1,
+    "total_clauses": 2
+  },
+  {
+    "document_id": "PROP_POL_001",
+    "title": "Commercial Property Multi-Peril Policy 2024",
+    "document_type": "policy_wording",
+    "coverage_category": "Property",
+    "total_sections": 1,
+    "total_clauses": 2
+  },
+  {
+    "document_id": "PROP_POL_002",
+    "title": "Water Backup and Sump Pump Overflow Endorsement",
+    "document_type": "policy_wording",
+    "coverage_category": "Property",
+    "total_sections": 1,
+    "total_clauses": 1
+  },
+  {
+    "document_id": "PROP_POL_003",
+    "title": "Business Income and Extra Expense Coverage Form",
+    "document_type": "policy_wording",
+    "coverage_category": "Property",
+    "total_sections": 1,
+    "total_clauses": 1
+  },
+  {
+    "document_id": "PROP_POL_004",
+    "title": "Commercial Property General Exclusion Schedule",
+    "document_type": "exclusion_schedule",
+    "coverage_category": "Property",
+    "total_sections": 1,
+    "total_clauses": 2
+  },
+  {
+    "document_id": "PROP_POL_005",
+    "title": "Commercial Equipment Breakdown & Boiler Machinery Endorsement",
+    "document_type": "policy_wording",
+    "coverage_category": "Property",
+    "total_sections": 1,
+    "total_clauses": 1
+  },
+  {
+    "document_id": "PROP_POL_006",
+    "title": "Commercial Mold, Rot, and Moisture Remediation Schedule",
+    "document_type": "exclusion_schedule",
+    "coverage_category": "Property",
+    "total_sections": 1,
+    "total_clauses": 1
+  },
+  {
+    "document_id": "PROP_POL_007",
+    "title": "Residential Homeowners HO-3 Policy Form",
+    "document_type": "policy_wording",
+    "coverage_category": "Property",
+    "total_sections": 1,
+    "total_clauses": 1
+  },
+  {
+    "document_id": "PROP_POL_008",
+    "title": "Property Debris Removal and Code Upgrade Endorsement",
+    "document_type": "policy_wording",
+    "coverage_category": "Property",
+    "total_sections": 1,
+    "total_clauses": 1
+  },
+  {
+    "document_id": "HLTH_POL_001",
+    "title": "Group Comprehensive Health Benefit Plan 2024",
+    "document_type": "policy_wording",
+    "coverage_category": "Health",
+    "total_sections": 1,
+    "total_clauses": 1
+  },
+  {
+    "document_id": "HLTH_POL_002",
+    "title": "Critical Illness and Specific Disease Benefit Schedule",
+    "document_type": "policy_wording",
+    "coverage_category": "Health",
+    "total_sections": 1,
+    "total_clauses": 1
+  },
+  {
+    "document_id": "HLTH_POL_003",
+    "title": "Pre-Existing Condition & Waiting Period Adjudication Manual",
+    "document_type": "claims_manual",
+    "coverage_category": "Health",
+    "total_sections": 1,
+    "total_clauses": 1
+  },
+  {
+    "document_id": "HLTH_POL_004",
+    "title": "Group Accidental Death and Dismemberment (AD&D) Schedule",
+    "document_type": "policy_wording",
+    "coverage_category": "Life",
+    "total_sections": 1,
+    "total_clauses": 1
+  },
+  {
+    "document_id": "HLTH_POL_005",
+    "title": "Prescription Drug Tiering and Prior Authorization Guide",
+    "document_type": "claims_manual",
+    "coverage_category": "Health",
+    "total_sections": 1,
+    "total_clauses": 1
+  },
+  {
+    "document_id": "HLTH_POL_006",
+    "title": "Hospital Indemnity Daily Confinement Schedule",
+    "document_type": "policy_wording",
+    "coverage_category": "Health",
+    "total_sections": 1,
+    "total_clauses": 1
+  },
+  {
+    "document_id": "DOC_CHK_001",
+    "title": "Automobile Total Loss Settlement Documentation Checklist",
+    "document_type": "checklist",
+    "coverage_category": "Auto",
+    "total_sections": 1,
+    "total_clauses": 1
+  },
+  {
+    "document_id": "DOC_CHK_002",
+    "title": "Commercial Property Structural Fire Documentation Checklist",
+    "document_type": "checklist",
+    "coverage_category": "Property",
+    "total_sections": 1,
+    "total_clauses": 1
+  },
+  {
+    "document_id": "DOC_CHK_003",
+    "title": "Water Damage and Mitigation Claims Checklist",
+    "document_type": "checklist",
+    "coverage_category": "Property",
+    "total_sections": 1,
+    "total_clauses": 1
+  },
+  {
+    "document_id": "DOC_CHK_004",
+    "title": "Burglary, Theft, and Stolen Property Documentation Checklist",
+    "document_type": "checklist",
+    "coverage_category": "Property",
+    "total_sections": 1,
+    "total_clauses": 1
+  },
+  {
+    "document_id": "DOC_CHK_005",
+    "title": "Health Surgery and Major Medical Adjudication Checklist",
+    "document_type": "checklist",
+    "coverage_category": "Health",
+    "total_sections": 1,
+    "total_clauses": 1
+  },
+  {
+    "document_id": "SET_RULE_001",
+    "title": "Automobile Depreciation and Actual Cash Value (ACV) Rulebook",
+    "document_type": "settlement_rules",
+    "coverage_category": "Auto",
+    "total_sections": 1,
+    "total_clauses": 1
+  },
+  {
+    "document_id": "SET_RULE_002",
+    "title": "Property Replacement Cost Value (RCV) Holdback Guidelines",
+    "document_type": "settlement_rules",
+    "coverage_category": "Property",
+    "total_sections": 1,
+    "total_clauses": 1
+  },
+  {
+    "document_id": "SET_RULE_003",
+    "title": "Property Coinsurance Penalty and Deductible Sequence Rulebook",
+    "document_type": "settlement_rules",
+    "coverage_category": "Property",
+    "total_sections": 1,
+    "total_clauses": 1
+  },
+  {
+    "document_id": "SET_RULE_004",
+    "title": "Vehicle Salvage Retention and Title Branding Procedures",
+    "document_type": "settlement_rules",
+    "coverage_category": "Auto",
+    "total_sections": 1,
+    "total_clauses": 1
+  },
+  {
+    "document_id": "SET_RULE_005",
+    "title": "Betterment and Wear-and-Tear Component Schedule",
+    "document_type": "settlement_rules",
+    "coverage_category": "Auto",
+    "total_sections": 1,
+    "total_clauses": 1
+  }
+]

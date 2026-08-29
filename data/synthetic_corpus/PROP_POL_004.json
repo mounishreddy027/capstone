@@ -1,0 +1,49 @@
+{
+  "document_id": "PROP_POL_004",
+  "title": "Commercial Property General Exclusion Schedule",
+  "document_type": "exclusion_schedule",
+  "coverage_category": "Property",
+  "effective_date": "2024-01-01",
+  "version": "2.0",
+  "sections": [
+    {
+      "section_id": "SEC_01",
+      "title": "Standard Statutory Exclusions",
+      "description": "Perils strictly excluded across all basic commercial property forms.",
+      "clauses": [
+        {
+          "clause_id": "13.1.1",
+          "title": "Earth Movement and Subsidence Exclusion",
+          "text": "We will not pay for loss or damage caused directly or indirectly by Earthquake, landslide, mine subsidence, sinkhole collapse, or earth sinking, rising, or shifting, regardless of any other cause or event contributing concurrently or in any sequence to the loss.",
+          "conditions": [
+            "Applies anti-concurrent causation language across all building structures"
+          ],
+          "exclusions": [
+            "Direct loss by resulting fire or explosion is covered under standard fire terms"
+          ],
+          "required_docs": [
+            "Geotechnical engineer soils report",
+            "Seismological data from USGS"
+          ],
+          "settlement_rule": "Complete denial of structural foundation and slab claims resulting from earth shift."
+        },
+        {
+          "clause_id": "13.1.2",
+          "title": "Flood, Surface Water, and Inundation Exclusion",
+          "text": "We will not pay for loss caused by Flood, surface water, waves, tidal water, overflow of any body of water, or spray from any of these, whether driven by wind or not.",
+          "conditions": [
+            "Enforceable unless separate National Flood Insurance Program (NFIP) or Commercial Flood Endorsement is purchased"
+          ],
+          "exclusions": [
+            "Applies to all stormwater rising above finished ground floor level"
+          ],
+          "required_docs": [
+            "FEMA flood zone map",
+            "Hydrology inundation report"
+          ],
+          "settlement_rule": "Total claim denial under standard commercial property policy."
+        }
+      ]
+    }
+  ]
+}

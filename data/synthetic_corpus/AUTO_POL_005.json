@@ -1,0 +1,35 @@
+{
+  "document_id": "AUTO_POL_005",
+  "title": "Commercial Fleet Transportation Gap Coverage",
+  "document_type": "policy_wording",
+  "coverage_category": "Auto",
+  "effective_date": "2024-01-01",
+  "version": "1.0",
+  "sections": [
+    {
+      "section_id": "SEC_01",
+      "title": "Loan/Lease Gap Endorsement",
+      "description": "Covers financial shortfall between ACV and lease payoff upon total loss.",
+      "clauses": [
+        {
+          "clause_id": "6.1.1",
+          "title": "Total Loss Lease Shortfall Payment",
+          "text": "In the event of an approved total loss to a leased or financed fleet vehicle, we pay the difference between the Actual Cash Value and the outstanding lease/loan principal balance, up to 25% of the vehicle ACV.",
+          "conditions": [
+            "Vehicle declared total loss under primary physical damage coverage",
+            "Primary ACV settlement disbursed"
+          ],
+          "exclusions": [
+            "Past due lease payments, rollover balances from previous loans, early termination fees"
+          ],
+          "required_docs": [
+            "Lender payoff verification statement",
+            "Original lease agreement",
+            "Total loss valuation summary"
+          ],
+          "settlement_rule": "Gap amount = Net Outstanding Principal minus Primary ACV Payout."
+        }
+      ]
+    }
+  ]
+}

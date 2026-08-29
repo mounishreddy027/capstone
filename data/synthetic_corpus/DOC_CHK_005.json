@@ -1,0 +1,34 @@
+{
+  "document_id": "DOC_CHK_005",
+  "title": "Health Surgery and Major Medical Adjudication Checklist",
+  "document_type": "checklist",
+  "coverage_category": "Health",
+  "effective_date": "2024-01-01",
+  "version": "2.3",
+  "sections": [
+    {
+      "section_id": "SEC_01",
+      "title": "Surgical Claim Documentation",
+      "description": "Checklist for inpatient and outpatient surgical procedures.",
+      "clauses": [
+        {
+          "clause_id": "CHK-HLTH-01",
+          "title": "Inpatient Surgical Claims Checklist",
+          "text": "Reviewers must verify: 1) CMS-1500 / UB-04 standardized billing forms with ICD-10 and CPT coding; 2) Pre-operative medical necessity clinical notes; 3) Detailed Surgeon Operative Report; 4) Anesthesia billing record; 5) Pathology laboratory report (if tissue resected).",
+          "conditions": [
+            "CPT codes must match approved pre-authorization certificate"
+          ],
+          "exclusions": [
+            "Unbundling of surgical codes (rebundled using National Correct Coding Initiative guidelines)"
+          ],
+          "required_docs": [
+            "Operative Report",
+            "UB-04 Claim Form",
+            "Pathology Report"
+          ],
+          "settlement_rule": "Contracted allowable rate for primary CPT, 50% for secondary concurrent procedure."
+        }
+      ]
+    }
+  ]
+}

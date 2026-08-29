@@ -1,0 +1,35 @@
+{
+  "document_id": "HLTH_POL_004",
+  "title": "Group Accidental Death and Dismemberment (AD&D) Schedule",
+  "document_type": "policy_wording",
+  "coverage_category": "Life",
+  "effective_date": "2024-01-01",
+  "version": "1.7",
+  "sections": [
+    {
+      "section_id": "SEC_01",
+      "title": "Accidental Loss Schedule",
+      "description": "Specific loss tables for trauma.",
+      "clauses": [
+        {
+          "clause_id": "21.1.1",
+          "title": "Loss of Sight and Limb Schedule",
+          "text": "Pays 100% of Principal Sum ($100,000) for accidental loss of life, both hands, both feet, or sight in both eyes. Pays 50% of Principal Sum ($50,000) for loss of one hand, one foot, or sight in one eye.",
+          "conditions": [
+            "Loss must occur within 365 days of the traumatic accident directly and independently of all other causes"
+          ],
+          "exclusions": [
+            "Suicide or intentionally self-inflicted injury",
+            "Bacterial infection unless sustained through an accidental wound"
+          ],
+          "required_docs": [
+            "Certified death certificate or attending surgeon amputation notes",
+            "Coroner toxicology report",
+            "Police incident report"
+          ],
+          "settlement_rule": "Principal Sum or fraction paid within 30 days of receiving verified claim proof."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "document_id": "SET_RULE_002",
+  "title": "Property Replacement Cost Value (RCV) Holdback Guidelines",
+  "document_type": "settlement_rules",
+  "coverage_category": "Property",
+  "effective_date": "2024-01-01",
+  "version": "2.4",
+  "sections": [
+    {
+      "section_id": "SEC_01",
+      "title": "Depreciation Holdback Release Protocol",
+      "description": "Rules for paying ACV initially and releasing recoverable depreciation upon completion.",
+      "clauses": [
+        {
+          "clause_id": "SET-PROP-01",
+          "title": "Two-Stage RCV Settlement Calculation",
+          "text": "Stage 1: Insurer pays Actual Cash Value (Estimated Replacement Cost minus Depreciation minus Policy Deductible). Stage 2: Recoverable depreciation holdback is disbursed only after insured provides proof that repairs are fully completed within 180 days of loss.",
+          "conditions": [
+            "Completed repairs must match adjuster scope of work",
+            "Claimant must incur actual out-of-pocket cost exceeding ACV payout"
+          ],
+          "exclusions": [
+            "If insured elects not to repair or replace, settlement is final on ACV basis with no holdback release"
+          ],
+          "required_docs": [
+            "Contractor Final Certificate of Completion",
+            "Paid Invoices and Cancelled Checks",
+            "Post-repair photos"
+          ],
+          "settlement_rule": "Holdback Payout = Actual Incurred Repair Cost - ACV Initial Payment (not to exceed original RCV estimate)."
+        }
+      ]
+    }
+  ]
+}

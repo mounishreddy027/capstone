@@ -1,0 +1,36 @@
+{
+  "document_id": "AUTO_POL_003",
+  "title": "Uninsured and Underinsured Motorist Addendum",
+  "document_type": "policy_wording",
+  "coverage_category": "Auto",
+  "effective_date": "2024-01-01",
+  "version": "1.2",
+  "sections": [
+    {
+      "section_id": "SEC_01",
+      "title": "UM/UIM Benefits",
+      "description": "Protection against drivers lacking adequate insurance.",
+      "clauses": [
+        {
+          "clause_id": "4.1.1",
+          "title": "Uninsured Motorist Bodily Injury",
+          "text": "Pays compensatory damages for bodily injury sustained by an insured caused by an uninsured motor vehicle, hit-and-run driver, or an insurer that becomes insolvent.",
+          "conditions": [
+            "Hit-and-run vehicle must make actual physical contact with covered auto",
+            "Police report filed within 24 hours of hit-and-run incident"
+          ],
+          "exclusions": [
+            "Settling with at-fault party without insurer prior written consent",
+            "Insured occupying unlisted owned vehicle"
+          ],
+          "required_docs": [
+            "Certified 24-hour police report",
+            "Exhaustion of at-fault driver policy limits confirmation",
+            "Complete itemized medical records and billing"
+          ],
+          "settlement_rule": "Difference between total verified medical damages and recovery from third-party, up to $250,000 limit."
+        }
+      ]
+    }
+  ]
+}

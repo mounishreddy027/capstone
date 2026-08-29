@@ -1,0 +1,54 @@
+{
+  "document_id": "AUTO_POL_002",
+  "title": "Comprehensive Physical Damage & Glass Endorsement",
+  "document_type": "policy_wording",
+  "coverage_category": "Auto",
+  "effective_date": "2024-01-01",
+  "version": "1.8",
+  "sections": [
+    {
+      "section_id": "SEC_01",
+      "title": "Comprehensive Perils",
+      "description": "Non-collision physical damage coverages.",
+      "clauses": [
+        {
+          "clause_id": "3.1.1",
+          "title": "Comprehensive Loss - Weather & Falling Objects",
+          "text": "Covers direct accidental loss caused by missiles or falling objects, fire, theft, explosion, earthquake, windstorm, hail, flood, vandalism, riot, or contact with a bird or animal. Subject to $500 comprehensive deductible.",
+          "conditions": [
+            "Notice of loss within 30 days",
+            "Proof of weather event corroboration via official meteorological data"
+          ],
+          "exclusions": [
+            "Mechanical failure",
+            "Damage caused by dampness, rot, or mold over time",
+            "Freezing of cooling systems without antifreeze"
+          ],
+          "required_docs": [
+            "Comprehensive claim proof form",
+            "Photos of vehicle damage",
+            "Certified repair estimate"
+          ],
+          "settlement_rule": "Actual cash value minus $500 deductible. Zero deductible for windshield chip repair."
+        },
+        {
+          "clause_id": "3.1.2",
+          "title": "Full Glass Safety Waiver",
+          "text": "If safety glass repair or replacement is performed by an authorized network facility, the $500 comprehensive deductible is waived in full for windshield replacement.",
+          "conditions": [
+            "Service performed by preferred network glazier",
+            "OEM glass approved only if aftermarket glass is unavailable for vehicles under 2 years old"
+          ],
+          "exclusions": [
+            "Tinting aftermarket film replacement exceeding $100"
+          ],
+          "required_docs": [
+            "Itemized glazier invoice",
+            "Pre-repair glass damage photo"
+          ],
+          "settlement_rule": "100% direct insurer billing with zero out-of-pocket deductible to insured."
+        }
+      ]
+    }
+  ]
+}

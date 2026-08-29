@@ -1,0 +1,36 @@
+{
+  "document_id": "HLTH_POL_002",
+  "title": "Critical Illness and Specific Disease Benefit Schedule",
+  "document_type": "policy_wording",
+  "coverage_category": "Health",
+  "effective_date": "2024-01-01",
+  "version": "2.0",
+  "sections": [
+    {
+      "section_id": "SEC_01",
+      "title": "Lump-Sum Critical Illness Benefits",
+      "description": "Fixed lump sum benefit payments upon certified diagnosis.",
+      "clauses": [
+        {
+          "clause_id": "19.1.1",
+          "title": "Major Heart Attack (Myocardial Infarction)",
+          "text": "Pays a 100% lump-sum benefit of $50,000 upon confirmed initial diagnosis of acute myocardial infarction with elevation of cardiac biomarkers (Troponin I/T) and characteristic new electrocardiographic (ECG) changes.",
+          "conditions": [
+            "Insured must survive for at least 30 days following clinical diagnosis date",
+            "Diagnosis made by a board-certified cardiologist"
+          ],
+          "exclusions": [
+            "Silent myocardial infarction without clinical symptoms",
+            "Myocardial damage occurring during coronary bypass surgery"
+          ],
+          "required_docs": [
+            "Cardiologist narrative summary",
+            "Laboratory serial troponin biomarker assay reports",
+            "Serial ECG tracings"
+          ],
+          "settlement_rule": "Lump sum payout of $50,000 directly to named beneficiary."
+        }
+      ]
+    }
+  ]
+}

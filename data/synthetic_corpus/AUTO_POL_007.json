@@ -1,0 +1,35 @@
+{
+  "document_id": "AUTO_POL_007",
+  "title": "Auto Total Loss Valuation and Salvage Guide",
+  "document_type": "claims_manual",
+  "coverage_category": "Auto",
+  "effective_date": "2024-01-01",
+  "version": "3.1",
+  "sections": [
+    {
+      "section_id": "SEC_01",
+      "title": "Constructive Total Loss Determination",
+      "description": "Formula and threshold for declaring a vehicle constructive total loss.",
+      "clauses": [
+        {
+          "clause_id": "8.1.1",
+          "title": "Total Loss Threshold (TLT) Formula",
+          "text": "A vehicle is deemed a Constructive Total Loss when Estimated Cost of Repairs plus Estimated Salvage Value exceeds 75% of the pre-accident Actual Cash Value (Repair Cost + Salvage Value > 0.75 * ACV).",
+          "conditions": [
+            "Estimate performed using approved collision estimating software (Mitchell/CCC)",
+            "Structural unibody frame damage inspected"
+          ],
+          "exclusions": [
+            "Cosmetic hail damage not affecting roadworthiness does not qualify for constructive total loss unless repairs exceed 80% ACV"
+          ],
+          "required_docs": [
+            "Certified teardown repair estimate",
+            "Third-party ACV market valuation report",
+            "Guaranteed salvage auction bid"
+          ],
+          "settlement_rule": "ACV plus applicable sales tax and title transfer fees minus salvage retention if insured keeps vehicle."
+        }
+      ]
+    }
+  ]
+}

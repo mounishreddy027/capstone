@@ -1,0 +1,35 @@
+{
+  "document_id": "PROP_POL_002",
+  "title": "Water Backup and Sump Pump Overflow Endorsement",
+  "document_type": "policy_wording",
+  "coverage_category": "Property",
+  "effective_date": "2024-01-01",
+  "version": "1.4",
+  "sections": [
+    {
+      "section_id": "SEC_01",
+      "title": "Water Backup Coverage",
+      "description": "Specific coverage for drain and sump failures.",
+      "clauses": [
+        {
+          "clause_id": "11.1.1",
+          "title": "Sump Pump Overflow and Sewer Backup",
+          "text": "We will pay up to the endorsed sublimit of $25,000 for direct physical loss caused by water or water-borne material which backs up through sewers or drains or overflows from a sump pump located within the insured building.",
+          "conditions": [
+            "Sump pump mechanical failure due to power outage or pump burnout",
+            "Dedicated endorsement scheduled on policy declarations"
+          ],
+          "exclusions": [
+            "Surface water, flood, tidal wave, or overflow of any natural body of water entering structure through doors or windows"
+          ],
+          "required_docs": [
+            "Licensed plumber failure diagnosis report",
+            "Water mitigation dry-out psychrometric logs",
+            "Itemized basement contents inventory"
+          ],
+          "settlement_rule": "Actual incurred emergency dry-out plus damaged personal property up to $25,000 aggregate sublimit minus $1,000 deductible."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "document_id": "HLTH_POL_003",
+  "title": "Pre-Existing Condition & Waiting Period Adjudication Manual",
+  "document_type": "claims_manual",
+  "coverage_category": "Health",
+  "effective_date": "2024-01-01",
+  "version": "3.3",
+  "sections": [
+    {
+      "section_id": "SEC_01",
+      "title": "Look-Back Period & Waiting Rules",
+      "description": "Adjudication guidelines for historical medical conditions.",
+      "clauses": [
+        {
+          "clause_id": "20.1.1",
+          "title": "12-Month Look-Back Period Examination",
+          "text": "A pre-existing condition is defined as any disease or illness for which medical advice, diagnosis, care, or treatment was recommended or received within the 12 months immediately prior to the effective date of enrollment.",
+          "conditions": [
+            "Applies to non-ACA individual supplemental policies",
+            "6-month waiting period before benefits become payable"
+          ],
+          "exclusions": [
+            "Pregnancy and newborn care cannot be categorized as pre-existing conditions"
+          ],
+          "required_docs": [
+            "5-year attending physician statement (APS)",
+            "Complete pharmacy prescription dispense history",
+            "Previous carrier certificate of creditable coverage"
+          ],
+          "settlement_rule": "Claim denial if diagnosis falls within look-back period without continuous prior creditable coverage."
+        }
+      ]
+    }
+  ]
+}

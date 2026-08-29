@@ -1,0 +1,35 @@
+{
+  "document_id": "PROP_POL_003",
+  "title": "Business Income and Extra Expense Coverage Form",
+  "document_type": "policy_wording",
+  "coverage_category": "Property",
+  "effective_date": "2024-01-01",
+  "version": "2.2",
+  "sections": [
+    {
+      "section_id": "SEC_01",
+      "title": "Business Interruption Loss",
+      "description": "Compensation for lost operating revenue during repair period.",
+      "clauses": [
+        {
+          "clause_id": "12.1.1",
+          "title": "Actual Loss Sustained During Period of Restoration",
+          "text": "We will pay for the actual loss of Business Income you sustain due to the necessary suspension of your operations during the period of restoration caused by direct physical loss to property at described premises by a Covered Peril.",
+          "conditions": [
+            "72-hour waiting period deductible applies before income loss calculation commences",
+            "Operations must resume as quickly as reasonably possible"
+          ],
+          "exclusions": [
+            "Loss caused by suspension, lapse, or cancellation of any license, lease, or contract unless directly resulting from covered damage"
+          ],
+          "required_docs": [
+            "Previous 24 months audited profit and loss statements",
+            "Monthly business income report",
+            "Utility shutdown records"
+          ],
+          "settlement_rule": "Net Income before taxes plus continuing normal operating expenses including payroll incurred during period of restoration."
+        }
+      ]
+    }
+  ]
+}

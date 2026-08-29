@@ -1,0 +1,34 @@
+{
+  "document_id": "SET_RULE_001",
+  "title": "Automobile Depreciation and Actual Cash Value (ACV) Rulebook",
+  "document_type": "settlement_rules",
+  "coverage_category": "Auto",
+  "effective_date": "2024-01-01",
+  "version": "3.0",
+  "sections": [
+    {
+      "section_id": "SEC_01",
+      "title": "ACV Calculation Methodology",
+      "description": "Formulas for vehicle depreciation and actual cash value.",
+      "clauses": [
+        {
+          "clause_id": "SET-AUTO-01",
+          "title": "Vehicle Depreciation and Mileage Adjustment Schedule",
+          "text": "Actual Cash Value is determined by taking the Base Market Value of 3 local comparable vehicles and adjusting for: 1) Mileage deduction of $0.15 per mile above standard 12,000 miles/year baseline; 2) Prior unrepaired body damage deductions; 3) Refurbishment credit for documented new tires/brakes installed within 90 days (up to $500).",
+          "conditions": [
+            "Comparable vehicles must be within 100-mile geographic radius of garaging zip code"
+          ],
+          "exclusions": [
+            "NADA or KBB retail values cannot substitute for local dealer market quotes"
+          ],
+          "required_docs": [
+            "Comparable Market Valuation Sheet",
+            "Pre-accident Odometer Certificate",
+            "Recent Repair Invoices"
+          ],
+          "settlement_rule": "ACV = Average of 3 Comparables +/- Mileage Adjustment - Prior Damage + Refurbishment Credit."
+        }
+      ]
+    }
+  ]
+}

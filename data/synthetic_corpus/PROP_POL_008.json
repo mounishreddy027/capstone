@@ -1,0 +1,34 @@
+{
+  "document_id": "PROP_POL_008",
+  "title": "Property Debris Removal and Code Upgrade Endorsement",
+  "document_type": "policy_wording",
+  "coverage_category": "Property",
+  "effective_date": "2024-01-01",
+  "version": "1.2",
+  "sections": [
+    {
+      "section_id": "SEC_01",
+      "title": "Ordinance or Law Coverage",
+      "description": "Increased costs to comply with municipal building codes.",
+      "clauses": [
+        {
+          "clause_id": "17.1.1",
+          "title": "Ordinance or Law - Increased Cost of Construction",
+          "text": "We will pay up to $50,000 for the increased cost of construction incurred to comply with the minimum standards of any ordinance or law regulating the construction, repair, or demolition of buildings following a covered peril loss.",
+          "conditions": [
+            "Building must sustain direct physical damage by covered peril exceeding 50% of structure value",
+            "Code must be enacted prior to the date of loss"
+          ],
+          "exclusions": [
+            "Cost to remediate hazardous environmental pollutants, asbestos, or lead paint"
+          ],
+          "required_docs": [
+            "Official municipal building inspector code compliance mandate letter",
+            "Architectural code compliance reconstruction estimate"
+          ],
+          "settlement_rule": "Actual incurred code upgrade expenses up to $50,000 sublimit."
+        }
+      ]
+    }
+  ]
+}

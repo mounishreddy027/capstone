@@ -1,0 +1,35 @@
+{
+  "document_id": "AUTO_POL_006",
+  "title": "Rideshare and Delivery TNC Endorsement",
+  "document_type": "policy_wording",
+  "coverage_category": "Auto",
+  "effective_date": "2024-01-01",
+  "version": "2.0",
+  "sections": [
+    {
+      "section_id": "SEC_01",
+      "title": "Transportation Network Company (TNC) Periods",
+      "description": "Coverage gaps during ridesharing phases.",
+      "clauses": [
+        {
+          "clause_id": "7.1.1",
+          "title": "Period 1 - App On Without Match",
+          "text": "Provides secondary excess liability and contingent comprehensive/collision coverage while the TNC application is active and the driver is waiting for a match request.",
+          "conditions": [
+            "Driver must maintain active personal auto policy with TNC endorsement",
+            "Proof of TNC digital log at time of incident"
+          ],
+          "exclusions": [
+            "Period 2 (en route to pickup) and Period 3 (passenger on board) are covered exclusively by primary commercial TNC policy"
+          ],
+          "required_docs": [
+            "TNC app activity audit log",
+            "Denial of primary coverage letter from TNC carrier",
+            "Police accident report"
+          ],
+          "settlement_rule": "Contingent liability limit of $50,000/$100,000/$25,000."
+        }
+      ]
+    }
+  ]
+}

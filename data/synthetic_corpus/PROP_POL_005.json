@@ -1,0 +1,35 @@
+{
+  "document_id": "PROP_POL_005",
+  "title": "Commercial Equipment Breakdown & Boiler Machinery Endorsement",
+  "document_type": "policy_wording",
+  "coverage_category": "Property",
+  "effective_date": "2024-01-01",
+  "version": "1.6",
+  "sections": [
+    {
+      "section_id": "SEC_01",
+      "title": "Machinery Breakdown",
+      "description": "Mechanical and electrical breakdown perils.",
+      "clauses": [
+        {
+          "clause_id": "14.1.1",
+          "title": "Sudden and Accidental Mechanical Breakdown",
+          "text": "Covers direct physical damage to covered equipment caused by sudden and accidental breakdown of mechanical, electrical, or pressure equipment manifesting in physical damage necessitating repair.",
+          "conditions": [
+            "Equipment must be under active maintenance contract",
+            "Must not exceed rated operating capacity"
+          ],
+          "exclusions": [
+            "Gradual deterioration, wear and tear, corrosion, cavitation, or buildup of scale or sludge"
+          ],
+          "required_docs": [
+            "Mechanical engineer teardown report",
+            "Equipment maintenance log for past 36 months",
+            "Manufacturer replacement parts quote"
+          ],
+          "settlement_rule": "Cost to repair or replace with equipment of equal capacity and efficiency, minus $2,500 deductible."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "document_id": "DOC_CHK_004",
+  "title": "Burglary, Theft, and Stolen Property Documentation Checklist",
+  "document_type": "checklist",
+  "coverage_category": "Property",
+  "effective_date": "2024-01-01",
+  "version": "1.1",
+  "sections": [
+    {
+      "section_id": "SEC_01",
+      "title": "Theft Verification Protocol",
+      "description": "Proof required for stolen property claims.",
+      "clauses": [
+        {
+          "clause_id": "CHK-PROP-03",
+          "title": "Commercial Burglary and Theft Checklist",
+          "text": "Adjuster must verify: 1) Certified Police Report filed within 24 hours of discovery with active detective case number; 2) Proof of forced entry or alarm security company breach log; 3) Proof of original ownership (purchase receipts, credit card statements, serial numbers); 4) Video surveillance footage (if available).",
+          "conditions": [
+            "Visible marks of forcible entry into closed building required for burglary coverage"
+          ],
+          "exclusions": [
+            "Mysterious disappearance without evidence of unlawful entry"
+          ],
+          "required_docs": [
+            "Police Incident Report",
+            "Ownership Receipts",
+            "Alarm Central Station Log"
+          ],
+          "settlement_rule": "Subject to $1,500 special limit for high-value jewelry/electronics unless separately scheduled."
+        }
+      ]
+    }
+  ]
+}

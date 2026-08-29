@@ -1,0 +1,33 @@
+{
+  "document_id": "HLTH_POL_006",
+  "title": "Hospital Indemnity Daily Confinement Schedule",
+  "document_type": "policy_wording",
+  "coverage_category": "Health",
+  "effective_date": "2024-01-01",
+  "version": "1.0",
+  "sections": [
+    {
+      "section_id": "SEC_01",
+      "title": "Fixed Daily Confinement Cash Benefit",
+      "description": "Direct cash indemnity for hospital stays.",
+      "clauses": [
+        {
+          "clause_id": "23.1.1",
+          "title": "ICU Daily Confinement Rider",
+          "text": "Pays $500 per day for each day the insured is confined to an Intensive Care Unit, up to a maximum of 30 days per calendar year. Paid in addition to any other primary medical coverage.",
+          "conditions": [
+            "Admission to licensed hospital ICU for a minimum of 24 consecutive hours"
+          ],
+          "exclusions": [
+            "Stays in rehabilitation units, sub-acute nursing facilities, or psychiatric day centers"
+          ],
+          "required_docs": [
+            "Hospital admission and discharge record",
+            "ICU daily progress nursing notes"
+          ],
+          "settlement_rule": "$500 per verified 24-hour ICU period."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "document_id": "HLTH_POL_005",
+  "title": "Prescription Drug Tiering and Prior Authorization Guide",
+  "document_type": "claims_manual",
+  "coverage_category": "Health",
+  "effective_date": "2024-01-01",
+  "version": "4.2",
+  "sections": [
+    {
+      "section_id": "SEC_01",
+      "title": "Specialty Medication Adjudication",
+      "description": "Approval criteria for Tier 4 and Tier 5 biologics.",
+      "clauses": [
+        {
+          "clause_id": "22.1.1",
+          "title": "Step Therapy and Formulary Exception",
+          "text": "Coverage for non-formulary or specialty Tier 4 medications requires documented failure of at least two preferred generic Tier 1 or preferred brand Tier 2 therapeutic alternatives within the same pharmacologic class.",
+          "conditions": [
+            "Step therapy trial must have lasted at least 60 consecutive days per alternative medication",
+            "Prescribed by a licensed specialist"
+          ],
+          "exclusions": [
+            "Cosmetic dermatology medications and unapproved off-label experimental therapies"
+          ],
+          "required_docs": [
+            "Physician letter of medical necessity",
+            "Historical pharmacy records verifying failure/intolerance of Tier 1/2 drugs"
+          ],
+          "settlement_rule": "Co-insurance of 30% after specialty prescription deductible of $250."
+        }
+      ]
+    }
+  ]
+}

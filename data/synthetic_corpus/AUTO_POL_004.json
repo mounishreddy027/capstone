@@ -1,0 +1,34 @@
+{
+  "document_id": "AUTO_POL_004",
+  "title": "Rental Reimbursement and Roadside Assistance Schedule",
+  "document_type": "policy_wording",
+  "coverage_category": "Auto",
+  "effective_date": "2024-01-01",
+  "version": "1.1",
+  "sections": [
+    {
+      "section_id": "SEC_01",
+      "title": "Transportation Expense",
+      "description": "Temporary substitute vehicle reimbursement.",
+      "clauses": [
+        {
+          "clause_id": "5.1.1",
+          "title": "Rental Vehicle Allowance",
+          "text": "Reimburses actual rental vehicle charges incurred up to $50 per day to a maximum of $1,500 (30 days) while the covered auto is inoperable due to a covered collision or comprehensive loss.",
+          "conditions": [
+            "Primary physical damage claim must be active and approved",
+            "Rental begins on date covered auto enters repair facility"
+          ],
+          "exclusions": [
+            "Fuel charges, optional damage waivers, toll fees, and navigation rental charges"
+          ],
+          "required_docs": [
+            "Signed rental contract from licensed rental agency",
+            "Itemized rental receipt showing daily charge breakdown"
+          ],
+          "settlement_rule": "Direct reimbursement of daily fee up to $50/day max 30 days."
+        }
+      ]
+    }
+  ]
+}

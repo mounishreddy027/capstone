@@ -1,0 +1,85 @@
+{
+  "document_id": "AUTO_POL_001",
+  "title": "Commercial Auto Standard Policy 2024",
+  "document_type": "policy_wording",
+  "coverage_category": "Auto",
+  "effective_date": "2024-01-01",
+  "version": "2.4",
+  "sections": [
+    {
+      "section_id": "SEC_01",
+      "title": "Liability Coverage",
+      "description": "Third-party bodily injury and property damage provisions.",
+      "clauses": [
+        {
+          "clause_id": "1.1.1",
+          "title": "Bodily Injury Liability",
+          "text": "The insurer will pay damages for bodily injury for which any insured becomes legally responsible because of an auto accident. Maximum limit is $500,000 per occurrence. Duty to defend ends when our limit of liability has been exhausted by payment of judgments or settlements.",
+          "conditions": [
+            "Valid commercial driver license",
+            "Vehicle operated within policy territory",
+            "Vehicle listed on schedule of covered autos"
+          ],
+          "exclusions": [
+            "Intentional injury caused by the insured",
+            "Liability assumed under non-insured contracts",
+            "Injuries covered under worker compensation statutes"
+          ],
+          "required_docs": [
+            "Police accident report",
+            "Third-party medical demand letter",
+            "Recorded statement of insured driver"
+          ],
+          "settlement_rule": "Subject to single limit of $500,000 per accident."
+        },
+        {
+          "clause_id": "1.1.2",
+          "title": "Property Damage Liability",
+          "text": "Covers physical damage to third-party tangible property including loss of use resulting from an accident involving the covered commercial auto.",
+          "conditions": [
+            "Accident must occur during policy period",
+            "Driver must be an authorized permissive user"
+          ],
+          "exclusions": [
+            "Property owned by, rented to, or in the care, custody, or control of the insured",
+            "Pollution discharge unless sudden and accidental from operating fluids"
+          ],
+          "required_docs": [
+            "Third-party repair estimate",
+            "Photos of third-party property damage",
+            "Proof of ownership of damaged property"
+          ],
+          "settlement_rule": "Settled at actual cash value or fair market repair cost, whichever is less."
+        }
+      ]
+    },
+    {
+      "section_id": "SEC_02",
+      "title": "Physical Damage - Collision",
+      "description": "Direct and accidental loss to covered commercial vehicle caused by collision.",
+      "clauses": [
+        {
+          "clause_id": "2.1.1",
+          "title": "Collision Loss Definition & Coverage",
+          "text": "We will pay for direct, sudden, and accidental physical loss to a covered auto caused by collision with another object or overturn of the covered auto, minus the applicable deductible of $1,000.",
+          "conditions": [
+            "Applicable $1,000 collision deductible",
+            "Timely notice of loss within 14 days",
+            "Vehicle must be made available for inspection prior to repair"
+          ],
+          "exclusions": [
+            "Wear and tear, freezing, mechanical breakdown",
+            "Tire blowouts unless resulting directly from concurrent collision",
+            "Diminution in value following repair"
+          ],
+          "required_docs": [
+            "Two independent licensed body shop repair estimates",
+            "Police accident report",
+            "Current odometer reading certificate"
+          ],
+          "settlement_rule": "Lesser of Actual Cash Value (ACV) minus $1,000 deductible or cost to repair with like kind and quality (LKQ) parts."
+        }
+      ]
+    }
+  ]
+}

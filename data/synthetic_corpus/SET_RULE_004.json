@@ -1,0 +1,33 @@
+{
+  "document_id": "SET_RULE_004",
+  "title": "Vehicle Salvage Retention and Title Branding Procedures",
+  "document_type": "settlement_rules",
+  "coverage_category": "Auto",
+  "effective_date": "2024-01-01",
+  "version": "2.0",
+  "sections": [
+    {
+      "section_id": "SEC_01",
+      "title": "Insured Owner-Retained Salvage Calculations",
+      "description": "Formula applied when insured elects to keep total loss vehicle.",
+      "clauses": [
+        {
+          "clause_id": "SET-AUTO-02",
+          "title": "Salvage Deduction and State Reporting",
+          "text": "If the insured elects owner retention of a total loss vehicle, the payout is: Net Settlement = ACV minus Policy Deductible minus Certified Copart/IAAI Salvage Auction Bid (typically 20-30% of ACV). Insurer will notify state DMV to issue Salvage Brand Title.",
+          "conditions": [
+            "Owner-retained salvage permitted only if state law permits salvage retention on vehicles of that model year"
+          ],
+          "exclusions": [
+            "Flood vehicles with submerged electronic modules are non-rebuildable parts-only in select jurisdictions"
+          ],
+          "required_docs": [
+            "Owner Retention Request Form",
+            "Certified Salvage Bid from contracted salvage vendor"
+          ],
+          "settlement_rule": "Deduct salvage bid from ACV settlement."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "document_id": "SET_RULE_003",
+  "title": "Property Coinsurance Penalty and Deductible Sequence Rulebook",
+  "document_type": "settlement_rules",
+  "coverage_category": "Property",
+  "effective_date": "2024-01-01",
+  "version": "1.8",
+  "sections": [
+    {
+      "section_id": "SEC_01",
+      "title": "Coinsurance Formula & Sequence of Application",
+      "description": "Calculation rules when property is underinsured.",
+      "clauses": [
+        {
+          "clause_id": "SET-PROP-02",
+          "title": "Coinsurance Penalty Formula",
+          "text": "If building is insured for less than the agreed Coinsurance Percentage (typically 80%) of full replacement cost at the time of loss, settlement is adjusted via: Settlement = (Did / Should) * Loss - Deductible, where 'Did' is Policy Limit and 'Should' is Coinsurance % * Actual Replacement Value.",
+          "conditions": [
+            "Applies to partial losses on building and personal property schedules"
+          ],
+          "exclusions": [
+            "Total losses pay full policy limit regardless of coinsurance formula"
+          ],
+          "required_docs": [
+            "Certified Pre-Loss Replacement Appraisal",
+            "Adjuster Structural Loss Estimate"
+          ],
+          "settlement_rule": "Calculate (Limit / [0.80 * Value]) * Loss Amount, then subtract Policy Deductible."
+        }
+      ]
+    }
+  ]
+}

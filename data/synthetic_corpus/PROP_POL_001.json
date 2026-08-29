@@ -1,0 +1,53 @@
+{
+  "document_id": "PROP_POL_001",
+  "title": "Commercial Property Multi-Peril Policy 2024",
+  "document_type": "policy_wording",
+  "coverage_category": "Property",
+  "effective_date": "2024-01-01",
+  "version": "3.0",
+  "sections": [
+    {
+      "section_id": "SEC_01",
+      "title": "Building and Personal Property Coverage",
+      "description": "Covers commercial buildings and business personal property.",
+      "clauses": [
+        {
+          "clause_id": "10.1.1",
+          "title": "Direct Physical Loss - Fire and Lightning",
+          "text": "We will pay for direct physical loss of or damage to Covered Property at the premises described in the Declarations caused by or resulting from Fire or Lightning.",
+          "conditions": [
+            "Fire department operational at premises",
+            "Arson investigation cleared by municipal fire marshal"
+          ],
+          "exclusions": [
+            "Loss caused by fire intentionally set by or with connivance of the named insured"
+          ],
+          "required_docs": [
+            "Official Fire Marshal Incident Report",
+            "Sworn Statement in Proof of Loss",
+            "Certified public adjuster structural repair estimate"
+          ],
+          "settlement_rule": "Replacement Cost Basis if 80% coinsurance condition is met; otherwise Actual Cash Value."
+        },
+        {
+          "clause_id": "10.1.2",
+          "title": "Windstorm and Hail Damage",
+          "text": "Covers direct physical damage to building exterior and roof envelope caused by windstorm or hail. Interior damage is covered only if roof or walls first sustain exterior damage created by the direct force of wind or hail.",
+          "conditions": [
+            "$2,500 dedicated Wind/Hail deductible",
+            "Notice given within 60 days of weather catastrophe"
+          ],
+          "exclusions": [
+            "Frost, cold weather, ice, snow or sleet, whether wind-driven or not, unless roof opening occurs first"
+          ],
+          "required_docs": [
+            "Pre-loss roof maintenance records",
+            "Licensed roofing engineer inspection report",
+            "NOAA storm storm-cell track"
+          ],
+          "settlement_rule": "Lesser of cost to repair damaged slope or full roof replacement if damaged area exceeds 25% of total roof square footage."
+        }
+      ]
+    }
+  ]
+}

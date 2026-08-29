@@ -1,0 +1,36 @@
+{
+  "document_id": "PROP_POL_007",
+  "title": "Residential Homeowners HO-3 Policy Form",
+  "document_type": "policy_wording",
+  "coverage_category": "Property",
+  "effective_date": "2024-01-01",
+  "version": "4.0",
+  "sections": [
+    {
+      "section_id": "SEC_01",
+      "title": "Dwelling and Other Structures Coverage",
+      "description": "Coverage A (Dwelling) and Coverage B (Other Structures).",
+      "clauses": [
+        {
+          "clause_id": "16.1.1",
+          "title": "Coverage A - Sudden Pipe Freeze and Discharge",
+          "text": "Covers accidental discharge or overflow of water or steam from within a plumbing, heating, air conditioning, or automatic fire protective sprinkler system or household appliance. If loss is caused by freezing, coverage applies only if the insured maintained heat in the building or shut off water supply and drained systems.",
+          "conditions": [
+            "Heat maintained at 55 degrees Fahrenheit or higher",
+            "Water supply shut off during extended vacancy exceeding 30 days"
+          ],
+          "exclusions": [
+            "Continuous or repeated seepage over weeks, months, or years",
+            "Defective construction or settling"
+          ],
+          "required_docs": [
+            "Heating utility bills for 3 months preceding freeze event",
+            "Plumber burst pipe confirmation invoice",
+            "Emergency water extraction dry-log"
+          ],
+          "settlement_rule": "Replacement cost of damaged drywall, flooring, and structural framing minus $1,000 policy deductible."
+        }
+      ]
+    }
+  ]
+}

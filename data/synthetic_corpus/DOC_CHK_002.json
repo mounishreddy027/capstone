@@ -1,0 +1,34 @@
+{
+  "document_id": "DOC_CHK_002",
+  "title": "Commercial Property Structural Fire Documentation Checklist",
+  "document_type": "checklist",
+  "coverage_category": "Property",
+  "effective_date": "2024-01-01",
+  "version": "1.9",
+  "sections": [
+    {
+      "section_id": "SEC_01",
+      "title": "Fire & Smoke Loss Package",
+      "description": "Documentation required to adjudicate major commercial fire losses.",
+      "clauses": [
+        {
+          "clause_id": "CHK-PROP-01",
+          "title": "Mandatory Commercial Fire Proof of Loss Checklist",
+          "text": "Adjuster must obtain: 1) Official Municipal Fire Department Origin & Cause Report; 2) Sworn Statement in Proof of Loss executed within 60 days; 3) Structural engineering damage assessment; 4) Certified itemized inventory of destroyed business personal property with age and purchase receipts; 5) Utility cutoff confirmation from electric and gas providers.",
+          "conditions": [
+            "Must clear internal Special Investigation Unit (SIU) arson screen"
+          ],
+          "exclusions": [
+            "Claims with unverified origin without Fire Marshal signature"
+          ],
+          "required_docs": [
+            "Origin & Cause Report",
+            "Sworn Statement in Proof of Loss",
+            "Itemized Inventory Schedule"
+          ],
+          "settlement_rule": "Advance payments up to 25% permitted for emergency shoring and board-up upon receipt of preliminary cause report."
+        }
+      ]
+    }
+  ]
+}

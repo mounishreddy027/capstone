@@ -7,6 +7,9 @@ __pycache__/
 .venv/
 venv/
 
+# Local Vector Store & Data Cache
+data_cache/
+
 # Environment variables & secrets (NFR-01)
 .env
 .env.local

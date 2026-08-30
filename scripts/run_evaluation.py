@@ -66,7 +66,7 @@ def run_full_evaluation(offline: bool = False):
 
     # 2. Execute Multi-Model Comparative Benchmark (AC-10)
     comparator = LLMComparativeBenchmark(reports_dir=reports_dir)
-    comparator.run_comparison()
+    comparator.run_comparison(offline=offline)
 
     # 3. Execute Failure Taxonomy Analysis (Category 5 - 4 Marks)
     analyzer = FailureTaxonomyAnalyzer(reports_dir=reports_dir)

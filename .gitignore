@@ -21,3 +21,7 @@ data_cache/
 .pytest_cache/
 .coverage
 htmlcov/
+
+# Output and temp files
+output/
+tmp/

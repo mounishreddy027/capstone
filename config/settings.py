@@ -1,11 +1,13 @@
 """
 Configuration & Settings Management for Claims Adjudication Policy Assistant.
-Adheres to NFR-01 (No hardcoded secrets, externalized environment variables).
+Adheres to NFR-01 (No hardcoded secrets, externalized environment variables)
+and NFR-04 (Externalized configuration & feature toggles loaded at runtime).
 """
 
 import os
 from pathlib import Path
-from typing import Optional, List
+from typing import Optional, List, Dict, Any
+import yaml
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from dotenv import load_dotenv
@@ -17,7 +19,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 
 class Settings(BaseSettings):
-    """Application-wide validated settings."""
+    """Application-wide validated settings with runtime YAML configuration loading."""
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",
@@ -51,11 +53,75 @@ class Settings(BaseSettings):
     reports_dir: Path = BASE_DIR / "reports"
     config_dir: Path = BASE_DIR / "config"
 
-    # Guardrail & Abstention Thresholds
+    # Guardrail & Retrieval Parameters (Overridden by retrieval_config.yaml at runtime)
     abstention_confidence_threshold: float = 0.65
     rrf_k_constant: int = 60
     retrieval_top_k: int = 10
     rerank_top_k: int = 4
+    bm25_k1: float = 1.5
+    bm25_b: float = 0.75
+
+    # Feature Toggles (Overridden by feature_toggles.yaml at runtime)
+    enable_hybrid_search: bool = True
+    enable_reranking: bool = True
+    enable_query_transformation: bool = True
+    enable_clause_conflict_surfacing: bool = True
+    enable_pii_masking: bool = True
+
+    # Raw loaded config dictionaries
+    retrieval_config_raw: Dict[str, Any] = Field(default_factory=dict)
+    feature_toggles_raw: Dict[str, Any] = Field(default_factory=dict)
+
+    def model_post_init(self, __context: Any) -> None:
+        """Loads and applies externalized YAML configurations at runtime (NFR-04)."""
+        self.load_yaml_configs()
+
+    def load_yaml_configs(self) -> None:
+        """Reads retrieval_config.yaml and feature_toggles.yaml to configure runtime state."""
+        retrieval_file = self.config_dir / "retrieval_config.yaml"
+        if retrieval_file.exists():
+            try:
+                with open(retrieval_file, "r", encoding="utf-8") as f:
+                    data = yaml.safe_load(f) or {}
+                    self.retrieval_config_raw = data
+                    
+                    retrieval_sec = data.get("retrieval", {})
+                    self.rrf_k_constant = int(retrieval_sec.get("rrf_k", self.rrf_k_constant))
+                    
+                    lexical_sec = retrieval_sec.get("lexical", {})
+                    self.retrieval_top_k = int(lexical_sec.get("top_k", self.retrieval_top_k))
+                    self.bm25_k1 = float(lexical_sec.get("bm25_k1", self.bm25_k1))
+                    self.bm25_b = float(lexical_sec.get("bm25_b", self.bm25_b))
+                    
+                    dense_sec = retrieval_sec.get("dense", {})
+                    if "model" in dense_sec:
+                        self.embedding_model = str(dense_sec["model"])
+                        
+                    reranker_sec = retrieval_sec.get("reranker", {})
+                    self.rerank_top_k = int(reranker_sec.get("top_k", self.rerank_top_k))
+                    if "model" in reranker_sec:
+                        self.reranker_model = str(reranker_sec["model"])
+                        
+                    guard_sec = data.get("guardrails", {})
+                    if "abstention_threshold" in guard_sec:
+                        self.abstention_confidence_threshold = float(guard_sec["abstention_threshold"])
+            except Exception as e:
+                print(f"[WARN] Failed to parse retrieval_config.yaml: {e}")
+
+        toggles_file = self.config_dir / "feature_toggles.yaml"
+        if toggles_file.exists():
+            try:
+                with open(toggles_file, "r", encoding="utf-8") as f:
+                    t_data = yaml.safe_load(f) or {}
+                    self.feature_toggles_raw = t_data
+                    features = t_data.get("features", {})
+                    self.enable_hybrid_search = bool(features.get("enable_hybrid_search", self.enable_hybrid_search))
+                    self.enable_reranking = bool(features.get("enable_reranking", self.enable_reranking))
+                    self.enable_query_transformation = bool(features.get("enable_query_transformation", self.enable_query_transformation))
+                    self.enable_clause_conflict_surfacing = bool(features.get("enable_clause_conflict_surfacing", self.enable_clause_conflict_surfacing))
+                    self.enable_pii_masking = bool(features.get("enable_pii_masking", self.enable_pii_masking))
+            except Exception as e:
+                print(f"[WARN] Failed to parse feature_toggles.yaml: {e}")
 
     @property
     def api_key_pool(self) -> List[str]:

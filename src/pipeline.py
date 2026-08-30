@@ -23,18 +23,22 @@ class ClaimsRAGPipeline:
 
     def __init__(
         self,
-        enable_reranker: bool = True,
-        enable_query_transform: bool = True,
-        enable_conflict_detection: bool = True,
+        enable_reranker: Optional[bool] = None,
+        enable_query_transform: Optional[bool] = None,
+        enable_conflict_detection: Optional[bool] = None,
         llm_model: Optional[str] = None
     ):
-        self.transformer = QueryTransformer(enable_expansion=enable_query_transform)
+        use_reranker = settings.enable_reranking if enable_reranker is None else enable_reranker
+        use_query_transform = settings.enable_query_transformation if enable_query_transform is None else enable_query_transform
+        use_conflict = settings.enable_clause_conflict_surfacing if enable_conflict_detection is None else enable_conflict_detection
+
+        self.transformer = QueryTransformer(enable_expansion=use_query_transform)
         self.lexical_engine = LexicalSearchEngine()
         self.semantic_engine = SemanticSearchEngine()
-        self.enable_reranker = enable_reranker
-        self.reranker = CrossEncoderReranker() if enable_reranker else None
-        self.enable_conflict_detection = enable_conflict_detection
-        self.conflict_detector = ClauseConflictDetector() if enable_conflict_detection else None
+        self.enable_reranker = use_reranker
+        self.reranker = CrossEncoderReranker() if use_reranker else None
+        self.enable_conflict_detection = use_conflict
+        self.conflict_detector = ClauseConflictDetector() if use_conflict else None
         self.guardrail = AdjudicationGuardrail()
         self.generator = GeminiAdjudicationGenerator(model_name=llm_model)
 

@@ -1,5 +1,5 @@
 {
-  "evaluation_timestamp": "2026-08-29T17:30:33Z",
+  "evaluation_timestamp": "2026-08-30T12:41:16Z",
   "total_queries_evaluated": 22,
   "pipeline_config": {
     "embedding_model": "BAAI/bge-small-en-v1.5",
@@ -54,7 +54,7 @@
         }
       ],
       "confidence_score": 1.0,
-      "latency_ms": 295.58,
+      "latency_ms": 350.95,
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
@@ -101,7 +101,7 @@
         }
       ],
       "confidence_score": 0.995,
-      "latency_ms": 293.45,
+      "latency_ms": 270.46,
       "metrics": {
         "context_precision": 0.0,
         "context_recall": 0.0,
@@ -148,7 +148,7 @@
         }
       ],
       "confidence_score": 0.998,
-      "latency_ms": 263.26,
+      "latency_ms": 287.28,
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
@@ -195,7 +195,7 @@
         }
       ],
       "confidence_score": 0.998,
-      "latency_ms": 237.84,
+      "latency_ms": 336.15,
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
@@ -242,7 +242,7 @@
         }
       ],
       "confidence_score": 0.999,
-      "latency_ms": 254.91,
+      "latency_ms": 288.86,
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
@@ -289,7 +289,7 @@
         }
       ],
       "confidence_score": 0.997,
-      "latency_ms": 258.48,
+      "latency_ms": 301.03,
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
@@ -336,7 +336,7 @@
         }
       ],
       "confidence_score": 0.99,
-      "latency_ms": 245.98,
+      "latency_ms": 269.01,
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
@@ -383,7 +383,7 @@
         }
       ],
       "confidence_score": 0.997,
-      "latency_ms": 288.14,
+      "latency_ms": 293.71,
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
@@ -430,7 +430,7 @@
         }
       ],
       "confidence_score": 0.998,
-      "latency_ms": 306.91,
+      "latency_ms": 331.58,
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
@@ -477,7 +477,7 @@
         }
       ],
       "confidence_score": 0.999,
-      "latency_ms": 269.66,
+      "latency_ms": 318.34,
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
@@ -524,7 +524,7 @@
         }
       ],
       "confidence_score": 0.969,
-      "latency_ms": 256.02,
+      "latency_ms": 547.34,
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
@@ -571,7 +571,7 @@
         }
       ],
       "confidence_score": 0.999,
-      "latency_ms": 279.14,
+      "latency_ms": 744.75,
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
@@ -618,7 +618,7 @@
         }
       ],
       "confidence_score": 0.998,
-      "latency_ms": 275.12,
+      "latency_ms": 692.07,
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
@@ -665,7 +665,7 @@
         }
       ],
       "confidence_score": 0.998,
-      "latency_ms": 286.15,
+      "latency_ms": 711.52,
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
@@ -712,7 +712,7 @@
         }
       ],
       "confidence_score": 1.0,
-      "latency_ms": 446.8,
+      "latency_ms": 696.07,
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
@@ -759,7 +759,7 @@
         }
       ],
       "confidence_score": 1.0,
-      "latency_ms": 618.98,
+      "latency_ms": 709.98,
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
@@ -806,7 +806,7 @@
         }
       ],
       "confidence_score": 0.994,
-      "latency_ms": 633.49,
+      "latency_ms": 520.58,
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
@@ -853,7 +853,7 @@
         }
       ],
       "confidence_score": 1.0,
-      "latency_ms": 632.7,
+      "latency_ms": 390.16,
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
@@ -900,7 +900,7 @@
         }
       ],
       "confidence_score": 0.998,
-      "latency_ms": 654.46,
+      "latency_ms": 427.08,
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
@@ -947,7 +947,7 @@
         }
       ],
       "confidence_score": 0.998,
-      "latency_ms": 677.75,
+      "latency_ms": 310.85,
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
@@ -965,7 +965,7 @@
       "expected_clauses": [],
       "citations": [],
       "confidence_score": 0.1,
-      "latency_ms": 628.78,
+      "latency_ms": 297.75,
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
@@ -983,7 +983,7 @@
       "expected_clauses": [],
       "citations": [],
       "confidence_score": 0.1,
-      "latency_ms": 387.61,
+      "latency_ms": 345.84,
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,

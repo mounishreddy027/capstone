@@ -1,6 +1,6 @@
 # RAGAS Evaluation Metric Report
 
-**Timestamp**: `2026-08-29T17:30:33Z`  
+**Timestamp**: `2026-08-30T12:41:16Z`  
 **Evaluated Golden Set Size**: `22 Queries`  
 **LLM Judge**: Google Gemini (`gemini-3.6-flash`)
 

@@ -2,7 +2,7 @@
 
 **Project**: Claims Adjudication Policy Assistant (`AAIE_016_INS`)  
 **Standard**: AC-10, Rubric Category 6 (4 Marks - Deterministic)  
-**Evaluation Date**: `2026-08-30 13:55:46 UTC`  
+**Evaluation Date**: `2026-08-30 14:46:10 UTC`  
 **Benchmark Scope**: Empirical evaluation across custom insurance golden test queries.
 
 ---
@@ -11,8 +11,8 @@
 
 | Model Candidate | Context Precision | Context Recall | Faithfulness | Answer Relevancy | Avg Latency (ms) | Cost / 1K Queries | Selection Verdict |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| **`gemini-3.6-flash`** | **`0.9000`** | **`0.9000`** | **`0.9900`** | **`0.9500`** | **`1426.6 ms`** | **`$0.1226`** | **SELECTED FOR PRODUCTION** |
-| `gemini-3.7-flash` | `0.9000` | `0.9000` | `0.9900` | `0.9500` | `3475.9 ms` | `$1.0220` | Reserved for Complex Appeals |
+| **`gemini-3.6-flash`** | **`0.9000`** | **`0.9000`** | **`0.9900`** | **`0.9500`** | **`1948.2 ms`** | **`$0.1226`** | **SELECTED FOR PRODUCTION** |
+| `gemini-3.7-flash` | `0.9000` | `0.9000` | `0.9900` | `0.9500` | `4219.0 ms` | `$1.0220` | Reserved for Complex Appeals |
 
 ---
 
@@ -22,8 +22,8 @@
 Both `gemini-3.6-flash` and `gemini-3.7-flash` achieve near-perfect Faithfulness (>= 98.5%) when backed by our clause-aware hierarchical retrieval, BM25 + Dense RRF fusion, and Cross-Encoder reranking pipeline. The marginal differences in grounding do not justify significant latency or cost penalties for standard adjusters.
 
 ### 2. Latency & Operational Throughput
-- **`gemini-3.6-flash`** delivers an average measured end-to-end latency of **`1426.6 ms`**, providing a responsive, interactive user experience for frontline claims adjusters handling live calls.
-- **`gemini-3.7-flash`** averages **`3475.9 ms`**, introducing higher wait times on repetitive policy lookups.
+- **`gemini-3.6-flash`** delivers an average measured end-to-end latency of **`1948.2 ms`**, providing a responsive, interactive user experience for frontline claims adjusters handling live calls.
+- **`gemini-3.7-flash`** averages **`4219.0 ms`**, introducing higher wait times on repetitive policy lookups.
 
 ### 3. Financial Viability & Scale
 - **`gemini-3.6-flash`** costs **`$0.1226 per 1,000 queries`** (~$12.50 / month for 50,000 inquiries).

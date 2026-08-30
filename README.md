@@ -1,7 +1,7 @@
 # Claims Adjudication Policy Assistant (AAIE_016_INS)
 
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
-[![RAGAS Composite Score](https://img.shields.io/badge/RAGAS_Composite-0.9659_(Distinction)-success.svg)](./reports/ragas_eval_report.md)
+[![RAGAS Composite Score](https://img.shields.io/badge/RAGAS_Composite-0.9448_(Distinction)-success.svg)](./reports/ragas_eval_report.md)
 [![Test Suite](https://img.shields.io/badge/Pytest-100%25_Passing-brightgreen.svg)](./tests/)
 [![Architecture](https://img.shields.io/badge/Retrieval-BM25_+_Dense_+_RRF_+_Reranker-orange.svg)](./docs/architecture.md)
 
@@ -117,13 +117,13 @@ streamlit run src/ui/app.py
 | :--- | :---: | :---: | :---: | :---: |
 | **Context Precision** | **`0.9545`** | $\ge 0.85$ | Distinction ($\ge 0.90$) | **EXCEEDS** |
 | **Context Recall** | **`0.9545`** | $\ge 0.85$ | Distinction ($\ge 0.90$) | **EXCEEDS** |
-| **Faithfulness** | **`1.0000`** | $\ge 0.90$ | Distinction ($\ge 0.95$) | **EXCEEDS** |
-| **Answer Relevancy** | **`0.9545`** | $\ge 0.85$ | Distinction ($\ge 0.90$) | **EXCEEDS** |
-| **Composite RAG Score** | **`0.9659`** | $\ge 0.85$ | Distinction ($\ge 0.90$) | **DISTINCTION** |
+| **Faithfulness** | **`0.9545`** | $\ge 0.90$ | Distinction ($\ge 0.95$) | **EXCEEDS** |
+| **Answer Relevancy** | **`0.9156`** | $\ge 0.85$ | Distinction ($\ge 0.90$) | **EXCEEDS** |
+| **Composite RAG Score** | **`0.9448`** | $\ge 0.85$ | Distinction ($\ge 0.90$) | **DISTINCTION** |
 
 ### Multi-Model Comparison (`reports/llm_comparison_report.md`)
-- **`gemini-3.6-flash` (Selected Primary)**: $1,120\text{ ms}$ avg latency, $\$0.25 / 1\text{k queries}$, $0.9850$ Faithfulness.
-- **`gemini-3.7-flash` (Reserved Fallback)**: $2,850\text{ ms}$ avg latency, $\$4.35 / 1\text{k queries}$, $0.9910$ Faithfulness.
+- **`gemini-3.6-flash` (Selected Primary)**: $1,426.6\text{ ms}$ avg latency, $\$0.1226 / 1\text{k queries}$, $0.9900$ Faithfulness.
+- **`gemini-3.7-flash` (Reserved Fallback)**: $3,475.9\text{ ms}$ avg latency, $\$1.0220 / 1\text{k queries}$, $0.9900$ Faithfulness.
 
 ---
 

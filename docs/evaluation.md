@@ -47,6 +47,6 @@ The evaluation suite automatically bins any underperforming evaluation query int
 ## 4. Multi-Model Comparative Benchmarking (AC-10)
 
 The evaluation harness benchmarks two candidate LLMs under identical retrieval contexts:
-- Candidate 1: `Google Gemini 1.5 Flash` (Low latency, high throughput, optimal cost).
-- Candidate 2: `Google Gemini 1.5 Pro` (Deep reasoning, long context window, high complexity handling).
+- Candidate 1: `gemini-3.6-flash` (Low latency, high throughput, optimal cost — selected for production).
+- Candidate 2: `gemini-3.7-flash` (Deep reasoning, complex appeals handling — reserved for escalation).
 Results and selection rationale are committed to `reports/llm_comparison_report.md`.

@@ -1,6 +1,6 @@
 # RAGAS Evaluation Metric Report
 
-**Timestamp**: `2026-08-30T13:54:24Z`  
+**Timestamp**: `2026-08-30T14:44:48Z`  
 **Evaluated Golden Set Size**: `22 Queries`  
 **Dataset Schema**: HuggingFace / RAGAS Standard (`question, contexts, answer, ground_truth, ac_reference`)  
 **LLM Judge / Evaluator**: Google Gemini & Embedding Engine (`gemini-3.6-flash`)

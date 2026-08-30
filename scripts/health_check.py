@@ -65,11 +65,12 @@ def check_dependencies() -> bool:
 
 
 def check_api() -> bool:
-    # Check if GEMINI_API_KEY is configured in env or settings
-    api_key = os.environ.get("GEMINI_API_KEY")
-    if not api_key:
-        print("[WARN] API: GEMINI_API_KEY not detected in active environment (Set in .env for live API generation)")
-        return True # Non-blocking for offline testing
+    from config.settings import settings
+    keys = settings.api_key_pool
+    if not keys:
+        print("[WARN] API: No valid GEMINI_API_KEY detected in .env (Offline fallback active)")
+    else:
+        print(f"[INFO] API: {len(keys)} active Gemini API key(s) detected in failover pool")
     return True
 
 

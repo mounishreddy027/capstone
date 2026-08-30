@@ -5,7 +5,7 @@ Adheres to NFR-01 (No hardcoded secrets, externalized environment variables).
 
 import os
 from pathlib import Path
-from typing import Optional
+from typing import Optional, List
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from dotenv import load_dotenv
@@ -31,8 +31,10 @@ class Settings(BaseSettings):
     app_env: str = "development"
     log_level: str = "INFO"
 
-    # LLM Settings (Configurable via environment or defaults to modern Gemini models)
+    # LLM Settings (Multi-Key Pool & Fallback Models)
     gemini_api_key: Optional[str] = None
+    gemini_api_key_secondary: Optional[str] = None
+    gemini_api_keys: Optional[str] = None  # Comma-separated list for load-balancing
     gemini_model: str = "gemini-3.6-flash"
     gemini_fallback_model: str = "gemini-3.7-flash"
     max_retries: int = 3
@@ -54,6 +56,25 @@ class Settings(BaseSettings):
     rrf_k_constant: int = 60
     retrieval_top_k: int = 10
     rerank_top_k: int = 4
+
+    @property
+    def api_key_pool(self) -> List[str]:
+        """Returns a deduplicated list of active, non-placeholder API keys."""
+        pool: List[str] = []
+        raw_candidates = []
+        if self.gemini_api_keys:
+            raw_candidates.extend(self.gemini_api_keys.split(","))
+        if self.gemini_api_key:
+            raw_candidates.append(self.gemini_api_key)
+        if self.gemini_api_key_secondary:
+            raw_candidates.append(self.gemini_api_key_secondary)
+            
+        for k in raw_candidates:
+            clean_k = k.strip().strip('"').strip("'")
+            if clean_k and not (clean_k.startswith("your_") or "placeholder" in clean_k.lower()):
+                if clean_k not in pool:
+                    pool.append(clean_k)
+        return pool
 
 
 # Global settings singleton

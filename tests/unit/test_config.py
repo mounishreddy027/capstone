@@ -30,3 +30,19 @@ def test_yaml_config_files_exist_and_valid():
         t_data = yaml.safe_load(f)
     assert "features" in t_data
     assert t_data["features"]["enable_hybrid_search"] is True
+
+
+def test_api_key_pool_parsing():
+    """Verify multi-key pool deduplication and filtering."""
+    from config.settings import Settings
+    custom_settings = Settings(
+        gemini_api_key="key_alpha",
+        gemini_api_key_secondary="key_beta",
+        gemini_api_keys="key_gamma,key_alpha,your_placeholder_key"
+    )
+    pool = custom_settings.api_key_pool
+    assert "key_alpha" in pool
+    assert "key_beta" in pool
+    assert "key_gamma" in pool
+    assert "your_placeholder_key" not in pool
+    assert len(pool) == 3

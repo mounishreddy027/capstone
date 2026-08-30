@@ -1,6 +1,6 @@
 """
-Google Gemini Grounded Adjudication Generator.
-Adheres to AC-02, AC-06, NFR-01, NFR-05 (Retries and Graceful Fallback).
+Google Gemini Grounded Adjudication Generator with Dynamic Multi-Key Failover.
+Adheres to AC-02, AC-06, NFR-01, NFR-05 (Retries, Dynamic Failover, and Graceful Fallback).
 """
 
 import json
@@ -21,42 +21,55 @@ from config.settings import settings
 
 
 class GeminiAdjudicationGenerator:
-    """Invokes Google Gemini with grounded prompt and structured Pydantic schema."""
+    """
+    Invokes Google Gemini with grounded prompt, structured schema,
+    and automatic multi-key failover if rate limits or quota exhaustion occurs.
+    """
 
     def __init__(
         self,
         model_name: Optional[str] = None,
         api_key: Optional[str] = None,
+        api_keys: Optional[List[str]] = None,
         max_retries: int = 3
     ):
         self.model_name = model_name or settings.gemini_model
-        raw_key = api_key or os.environ.get("GEMINI_API_KEY") or settings.gemini_api_key
-        # Treat placeholder strings as unconfigured keys
-        if raw_key and (raw_key.startswith("your_") or "placeholder" in raw_key.lower() or raw_key.strip() == ""):
-            self.api_key = None
-        else:
-            self.api_key = raw_key
-            
         self.max_retries = max_retries
-        self._client = None
-        self._init_client()
+        
+        # Build list of active candidate keys
+        if api_keys:
+            self.api_keys = api_keys
+        elif api_key:
+            self.api_keys = [api_key]
+        else:
+            self.api_keys = settings.api_key_pool
 
-    def _init_client(self):
-        if self.api_key:
+        self._clients: List[Dict[str, Any]] = []
+        self._current_client_idx = 0
+        self._init_clients()
+
+    def _init_clients(self):
+        """Initializes Gemini API clients for all provided keys in the pool."""
+        self._clients = []
+        for idx, key in enumerate(self.api_keys):
+            if not key or key.startswith("your_") or "placeholder" in key.lower():
+                continue
             try:
-                # Use official google-genai SDK if available
                 from google import genai
-                self._client = genai.Client(api_key=self.api_key)
-                self._sdk_type = "genai"
+                client = genai.Client(api_key=key)
+                self._clients.append({"client": client, "type": "genai", "key_id": f"Key-{idx+1} ({key[:6]}...)"})
             except Exception:
                 try:
                     import google.generativeai as legacy_genai
-                    legacy_genai.configure(api_key=self.api_key)
-                    self._client = legacy_genai.GenerativeModel(self.model_name)
-                    self._sdk_type = "legacy"
+                    legacy_genai.configure(api_key=key)
+                    client = legacy_genai.GenerativeModel(self.model_name)
+                    self._clients.append({"client": client, "type": "legacy", "key_id": f"Key-{idx+1} ({key[:6]}...)"})
                 except Exception as e:
-                    print(f"[WARN] Failed to initialize Gemini API client: {e}")
-                    self._client = None
+                    print(f"[WARN] Failed to initialize client for Key-{idx+1}: {e}")
+
+    @property
+    def key_count(self) -> int:
+        return len(self._clients)
 
     def generate(
         self,
@@ -65,7 +78,7 @@ class GeminiAdjudicationGenerator:
         conflict_notes: Optional[str] = None
     ) -> AdjudicationResponse:
         """
-        Executes grounded generation with exponential backoff retries.
+        Executes grounded generation with automatic multi-key failover and exponential retries.
         """
         # Format context block
         context_str = "\n\n---\n\n".join([c.content for c in context_chunks])
@@ -77,46 +90,66 @@ class GeminiAdjudicationGenerator:
             user_prompt += f"### DETECTED CLAUSE CONFLICT NOTES:\n{conflict_notes}\n\n"
 
         user_prompt += "Generate the response matching the JSON schema strictly based on the context."
+        full_prompt = f"{SYSTEM_PROMPT}\n\n{user_prompt}"
 
-        # If live API client is available, call Gemini with retries
-        if self._client:
-            for attempt in range(1, self.max_retries + 1):
-                try:
-                    full_prompt = f"{SYSTEM_PROMPT}\n\n{user_prompt}"
-                    if getattr(self, "_sdk_type", "") == "genai":
-                        response = self._client.models.generate_content(
-                            model=self.model_name,
-                            contents=full_prompt,
-                            config={"response_mime_type": "application/json"}
-                        )
-                        raw_text = response.text
-                    else:
-                        response = self._client.generate_content(
-                            full_prompt,
-                            generation_config={
-                                "response_mime_type": "application/json",
-                                "temperature": 0.1
-                            }
-                        )
-                        raw_text = response.text
+        # If live API clients are available, attempt generation with multi-key failover
+        if self._clients:
+            num_clients = len(self._clients)
+            attempts_per_client = 2
 
-                    clean_json = self._extract_json(raw_text)
-                    data = json.loads(clean_json)
-                    return AdjudicationResponse(**data)
-                except Exception as e:
-                    err_str = str(e)
-                    # If invalid key, 404, or free-tier rate limit (429), fail fast to deterministic fallback
-                    if "429" in err_str or "RESOURCE_EXHAUSTED" in err_str or "quota" in err_str.lower():
-                        print("[INFO] Gemini Free Tier rate-limit reached. Seamlessly using deterministic grounded fallback.")
-                        break
-                    if "404" in err_str or "API_KEY_INVALID" in err_str or "not found" in err_str.lower():
-                        print(f"[INFO] Gemini API unavailable ({err_str[:60]}...). Using deterministic grounded fallback.")
-                        break
-                    print(f"[WARN] Gemini API call attempt {attempt}/{self.max_retries} failed: {err_str[:60]}")
-                    if attempt < self.max_retries:
-                        time.sleep(1.0)
+            for client_offset in range(num_clients):
+                active_idx = (self._current_client_idx + client_offset) % num_clients
+                client_info = self._clients[active_idx]
+                client = client_info["client"]
+                sdk_type = client_info["type"]
+                key_id = client_info["key_id"]
 
-        # Deterministic Grounded Synthesis Fallback (when API key is offline or during testing)
+                for attempt in range(1, attempts_per_client + 1):
+                    try:
+                        if sdk_type == "genai":
+                            response = client.models.generate_content(
+                                model=self.model_name,
+                                contents=full_prompt,
+                                config={"response_mime_type": "application/json"}
+                            )
+                            raw_text = response.text
+                        else:
+                            response = client.generate_content(
+                                full_prompt,
+                                generation_config={
+                                    "response_mime_type": "application/json",
+                                    "temperature": 0.1
+                                }
+                            )
+                            raw_text = response.text
+
+                        clean_json = self._extract_json(raw_text)
+                        data = json.loads(clean_json)
+                        
+                        # Update default active client index on success
+                        self._current_client_idx = active_idx
+                        return AdjudicationResponse(**data)
+
+                    except Exception as e:
+                        err_str = str(e)
+                        # Rate limit, quota exhaustion, or server busy -> Fail over to next key
+                        if "429" in err_str or "RESOURCE_EXHAUSTED" in err_str or "503" in err_str or "quota" in err_str.lower():
+                            if num_clients > 1:
+                                next_idx = (active_idx + 1) % num_clients
+                                print(f"[INFO] {key_id} hit rate limit / quota. Seamlessly failing over to {self._clients[next_idx]['key_id']}...")
+                            else:
+                                print(f"[INFO] {key_id} hit rate limit. Seamlessly using deterministic grounded fallback.")
+                            break  # Break inner attempt loop to try next client in pool
+
+                        # Model not found or auth error
+                        if "404" in err_str or "API_KEY_INVALID" in err_str or "not found" in err_str.lower():
+                            print(f"[INFO] {key_id} unavailable ({err_str[:60]}...). Failing over...")
+                            break
+
+                        if attempt < attempts_per_client:
+                            time.sleep(1.0)
+
+        # Deterministic Grounded Synthesis Fallback (when all API keys are exhausted or offline)
         return self._grounded_fallback_synthesis(query, context_chunks, conflict_notes)
 
     def _extract_json(self, text: str) -> str:

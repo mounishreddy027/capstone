@@ -58,8 +58,7 @@ def run_full_evaluation(offline: bool = False):
     reports_dir.mkdir(parents=True, exist_ok=True)
     pipeline = ClaimsRAGPipeline()
     if offline:
-        pipeline.generator.api_key = None
-        pipeline.generator._client = None
+        pipeline.generator.disable_api_calls()
 
     # 1. Execute RAGAS Dataset Evaluation (AC-09)
     evaluator = RagasQualityEvaluator(pipeline=pipeline, reports_dir=reports_dir)

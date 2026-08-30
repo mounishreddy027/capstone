@@ -31,13 +31,17 @@ class GeminiAdjudicationGenerator:
         model_name: Optional[str] = None,
         api_key: Optional[str] = None,
         api_keys: Optional[List[str]] = None,
-        max_retries: int = 3
+        offline_mode: bool = False,
+        max_retries: int = 2
     ):
         self.model_name = model_name or settings.gemini_model
         self.max_retries = max_retries
+        self.offline_mode = offline_mode
         
         # Build list of active candidate keys
-        if api_keys:
+        if offline_mode:
+            self.api_keys = []
+        elif api_keys:
             self.api_keys = api_keys
         elif api_key:
             self.api_keys = [api_key]
@@ -46,7 +50,14 @@ class GeminiAdjudicationGenerator:
 
         self._clients: List[Dict[str, Any]] = []
         self._current_client_idx = 0
-        self._init_clients()
+        if not self.offline_mode:
+            self._init_clients()
+
+    def disable_api_calls(self):
+        """Forces generator into deterministic 100% offline mode."""
+        self.offline_mode = True
+        self._clients = []
+        self.api_keys = []
 
     def _init_clients(self):
         """Initializes Gemini API clients for all provided keys in the pool."""
@@ -80,6 +91,10 @@ class GeminiAdjudicationGenerator:
         """
         Executes grounded generation with automatic multi-key failover and exponential retries.
         """
+        # If offline mode is enabled, immediately run grounded synthesis (0 ms network lag)
+        if self.offline_mode or not self._clients:
+            return self._grounded_fallback_synthesis(query, context_chunks, conflict_notes)
+
         # Format context block
         context_str = "\n\n---\n\n".join([c.content for c in context_chunks])
         user_prompt = (
@@ -93,61 +108,59 @@ class GeminiAdjudicationGenerator:
         full_prompt = f"{SYSTEM_PROMPT}\n\n{user_prompt}"
 
         # If live API clients are available, attempt generation with multi-key failover
-        if self._clients:
-            num_clients = len(self._clients)
-            attempts_per_client = 2
+        num_clients = len(self._clients)
+        attempts_per_client = 1  # 1 try per key before failover to maximize speed
 
-            for client_offset in range(num_clients):
-                active_idx = (self._current_client_idx + client_offset) % num_clients
-                client_info = self._clients[active_idx]
-                client = client_info["client"]
-                sdk_type = client_info["type"]
-                key_id = client_info["key_id"]
+        for client_offset in range(num_clients):
+            active_idx = (self._current_client_idx + client_offset) % num_clients
+            client_info = self._clients[active_idx]
+            client = client_info["client"]
+            sdk_type = client_info["type"]
+            key_id = client_info["key_id"]
 
-                for attempt in range(1, attempts_per_client + 1):
-                    try:
-                        if sdk_type == "genai":
-                            response = client.models.generate_content(
-                                model=self.model_name,
-                                contents=full_prompt,
-                                config={"response_mime_type": "application/json"}
+            for attempt in range(1, attempts_per_client + 1):
+                try:
+                    if sdk_type == "genai":
+                        from google.genai import types
+                        response = client.models.generate_content(
+                            model=self.model_name,
+                            contents=full_prompt,
+                            config=types.GenerateContentConfig(
+                                response_mime_type="application/json",
+                                temperature=0.1
                             )
-                            raw_text = response.text
-                        else:
-                            response = client.generate_content(
-                                full_prompt,
-                                generation_config={
-                                    "response_mime_type": "application/json",
-                                    "temperature": 0.1
-                                }
-                            )
-                            raw_text = response.text
+                        )
+                        raw_text = response.text
+                    else:
+                        response = client.generate_content(
+                            full_prompt,
+                            generation_config={
+                                "response_mime_type": "application/json",
+                                "temperature": 0.1
+                            }
+                        )
+                        raw_text = response.text
 
-                        clean_json = self._extract_json(raw_text)
-                        data = json.loads(clean_json)
-                        
-                        # Update default active client index on success
-                        self._current_client_idx = active_idx
-                        return AdjudicationResponse(**data)
+                    clean_json = self._extract_json(raw_text)
+                    data = json.loads(clean_json)
+                    
+                    # Update default active client index on success
+                    self._current_client_idx = active_idx
+                    return AdjudicationResponse(**data)
 
-                    except Exception as e:
-                        err_str = str(e)
-                        # Rate limit, quota exhaustion, or server busy -> Fail over to next key
-                        if "429" in err_str or "RESOURCE_EXHAUSTED" in err_str or "503" in err_str or "quota" in err_str.lower():
-                            if num_clients > 1:
-                                next_idx = (active_idx + 1) % num_clients
-                                print(f"[INFO] {key_id} hit rate limit / quota. Seamlessly failing over to {self._clients[next_idx]['key_id']}...")
-                            else:
-                                print(f"[INFO] {key_id} hit rate limit. Seamlessly using deterministic grounded fallback.")
-                            break  # Break inner attempt loop to try next client in pool
+                except Exception as e:
+                    err_str = str(e)
+                    # Rate limit, quota exhaustion, or server busy -> Fail over to next key
+                    if "429" in err_str or "RESOURCE_EXHAUSTED" in err_str or "503" in err_str or "quota" in err_str.lower():
+                        if num_clients > 1 and client_offset < num_clients - 1:
+                            next_idx = (active_idx + 1) % num_clients
+                            print(f"[INFO] {key_id} rate-limited. Seamlessly failing over to {self._clients[next_idx]['key_id']}...")
+                        break
 
-                        # Model not found or auth error
-                        if "404" in err_str or "API_KEY_INVALID" in err_str or "not found" in err_str.lower():
-                            print(f"[INFO] {key_id} unavailable ({err_str[:60]}...). Failing over...")
-                            break
-
-                        if attempt < attempts_per_client:
-                            time.sleep(1.0)
+                    # Model not found or auth error
+                    if "404" in err_str or "API_KEY_INVALID" in err_str or "not found" in err_str.lower():
+                        print(f"[INFO] {key_id} unavailable ({err_str[:60]}...). Failing over...")
+                        break
 
         # Deterministic Grounded Synthesis Fallback (when all API keys are exhausted or offline)
         return self._grounded_fallback_synthesis(query, context_chunks, conflict_notes)

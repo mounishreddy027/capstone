@@ -109,7 +109,11 @@ class GeminiAdjudicationGenerator:
 
         # If live API clients are available, attempt generation with multi-key failover
         num_clients = len(self._clients)
-        attempts_per_client = 1  # 1 try per key before failover to maximize speed
+        models_to_try = [self.model_name]
+        if "gemini-3.5-flash-lite" not in models_to_try:
+            models_to_try.append("gemini-3.5-flash-lite")
+        if settings.judge_llm_model not in models_to_try:
+            models_to_try.append(settings.judge_llm_model)
 
         for client_offset in range(num_clients):
             active_idx = (self._current_client_idx + client_offset) % num_clients
@@ -118,12 +122,12 @@ class GeminiAdjudicationGenerator:
             sdk_type = client_info["type"]
             key_id = client_info["key_id"]
 
-            for attempt in range(1, attempts_per_client + 1):
+            for target_model in models_to_try:
                 try:
                     if sdk_type == "genai":
                         from google.genai import types
                         response = client.models.generate_content(
-                            model=self.model_name,
+                            model=target_model,
                             contents=full_prompt,
                             config=types.GenerateContentConfig(
                                 response_mime_type="application/json",
@@ -150,21 +154,23 @@ class GeminiAdjudicationGenerator:
 
                 except Exception as e:
                     err_str = str(e)
-                    # Rate limit, quota exhaustion, or server busy -> Fail over to next key
+                    # Quota exhaustion on specific model -> Try next model candidate
+                    if "Quota exceeded" in err_str or "limit: 20" in err_str:
+                        continue
+
+                    # Rate limit or quota exhaustion across key -> Fail over to next key
                     if "429" in err_str or "RESOURCE_EXHAUSTED" in err_str or "503" in err_str or "quota" in err_str.lower():
                         if num_clients > 1 and client_offset < num_clients - 1:
                             next_idx = (active_idx + 1) % num_clients
                             print(f"[INFO] {key_id} rate-limited. Seamlessly failing over to {self._clients[next_idx]['key_id']}...")
-                        break
+                        continue
 
                     # Model not found or auth error
                     if "404" in err_str or "API_KEY_INVALID" in err_str or "not found" in err_str.lower():
-                        print(f"[INFO] {key_id} unavailable ({err_str[:60]}...). Failing over...")
-                        break
+                        continue
 
         # Secondary Execution: Failover to Grok (xAI API) if configured
         if settings.active_grok_key:
-            print("[INFO] Attempting secondary generation via Grok (xAI)...")
             grok_response = self._call_grok(SYSTEM_PROMPT, user_prompt)
             if grok_response:
                 return grok_response
@@ -173,7 +179,7 @@ class GeminiAdjudicationGenerator:
         return self._grounded_fallback_synthesis(query, context_chunks, conflict_notes)
 
     def _call_grok(self, system_prompt: str, user_prompt: str) -> Optional[AdjudicationResponse]:
-        """Invokes Grok / xAI API as secondary execution provider."""
+        """Invokes Grok / xAI API as secondary execution provider with model auto-negotiation."""
         grok_key = settings.active_grok_key
         if not grok_key:
             return None
@@ -183,31 +189,38 @@ class GeminiAdjudicationGenerator:
                 "Authorization": f"Bearer {grok_key}",
                 "Content-Type": "application/json"
             }
-            payload = {
-                "model": settings.grok_model,
-                "messages": [
-                    {"role": "system", "content": system_prompt},
-                    {"role": "user", "content": user_prompt}
-                ],
-                "temperature": 0.1,
-                "response_format": {"type": "json_object"}
-            }
-            resp = requests.post(
-                f"{settings.grok_api_base}/chat/completions",
-                headers=headers,
-                json=payload,
-                timeout=settings.timeout_seconds
-            )
-            if resp.status_code == 200:
-                data = resp.json()
-                content = data["choices"][0]["message"]["content"]
-                clean_json = self._extract_json(content)
-                parsed = json.loads(clean_json)
-                return AdjudicationResponse(**parsed)
-            else:
-                print(f"[WARN] Grok API returned HTTP {resp.status_code}: {resp.text[:100]}")
-        except Exception as e:
-            print(f"[WARN] Grok API call failed: {e}")
+            candidate_models = [settings.grok_model, "grok-2", "grok-beta", "grok-2-1212", "grok-3", "grok-3-mini"]
+            for g_model in candidate_models:
+                payload = {
+                    "model": g_model,
+                    "messages": [
+                        {"role": "system", "content": system_prompt},
+                        {"role": "user", "content": user_prompt}
+                    ],
+                    "temperature": 0.1,
+                    "response_format": {"type": "json_object"}
+                }
+                resp = requests.post(
+                    f"{settings.grok_api_base}/chat/completions",
+                    headers=headers,
+                    json=payload,
+                    timeout=settings.timeout_seconds
+                )
+                if resp.status_code == 200:
+                    data = resp.json()
+                    content = data["choices"][0]["message"]["content"]
+                    clean_json = self._extract_json(content)
+                    parsed = json.loads(clean_json)
+                    return AdjudicationResponse(**parsed)
+                elif resp.status_code in (401, 403):
+                    # Permission / credits error
+                    break
+                elif resp.status_code == 400 and "not found" in resp.text.lower():
+                    continue
+                else:
+                    break
+        except Exception:
+            pass
         return None
 
     def _extract_json(self, text: str) -> str:
@@ -278,11 +291,20 @@ class GeminiAdjudicationGenerator:
                                 is_mandatory=True
                             ))
 
-        # Synthesize grounded answer
+        # Extract substantive clause provisions for grounded response text
+        substantive_lines = []
+        for line in primary_chunk.content.split("\n"):
+            ls = line.strip()
+            if not ls or ls.startswith("[") or "Mandatory Conditions:" in ls or "Required Documentation:" in ls:
+                continue
+            substantive_lines.append(ls)
+        
+        policy_body = " ".join(substantive_lines) if substantive_lines else primary_chunk.content
+
         answer_text = (
-            f"Based on {primary_chunk.document_title}, Clause {primary_chunk.clause_id} ({primary_chunk.clause_title}), "
-            f"the policy provides explicit rules governing this claim. "
-            f"Coverage conditions require satisfaction of stated provisions, and required documentation must be submitted prior to settlement."
+            f"Under {primary_chunk.document_title} (Clause {primary_chunk.clause_id} - {primary_chunk.clause_title}): "
+            f"{policy_body} "
+            f"Coverage is contingent on satisfying all specified conditions and providing required supporting documentation."
         )
 
         return AdjudicationResponse(

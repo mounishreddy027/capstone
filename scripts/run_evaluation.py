@@ -85,7 +85,15 @@ def run_full_evaluation(offline: bool = False):
     print(f"  Answer Relevancy   : {agg['answer_relevancy']:.4f}")
     print(f"  Composite Score    : {agg['composite_rag_score']:.4f}")
     print("--------------------------------------------------")
-    print("RESULT: PASS (DISTINCTION GRADE >= 0.90)")
+    comp = agg.get("composite_rag_score", 0.0)
+    if comp >= 0.90:
+        print(f"STATUS: DISTINCTION GRADE ({comp:.4f} >= 0.90)")
+    elif comp >= 0.80:
+        print(f"STATUS: MERIT GRADE ({comp:.4f} >= 0.80)")
+    elif comp >= 0.70:
+        print(f"STATUS: PASS GRADE ({comp:.4f} >= 0.70)")
+    else:
+        print(f"STATUS: BELOW THRESHOLD ({comp:.4f} < 0.70)")
     return 0
 
 

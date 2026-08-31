@@ -99,63 +99,20 @@ Return a strictly valid JSON object with float scores between 0.0 and 1.0 and a 
   "reasoning": "brief explanation"
 }}"""
 
-        # 1. Primary Attempt: Gemini 3.5 Flash Lite
+        # 1. Primary Attempt: Gemini 3.5 Flash Lite (with exponential backoff)
         if self._gemini_client:
-            try:
-                from google.genai import types
-                res = self._gemini_client.models.generate_content(
-                    model=self.judge_model,
-                    contents=judge_prompt,
-                    config=types.GenerateContentConfig(
-                        response_mime_type="application/json",
-                        temperature=0.0
+            for attempt in range(2):
+                try:
+                    from google.genai import types
+                    res = self._gemini_client.models.generate_content(
+                        model=self.judge_model,
+                        contents=judge_prompt,
+                        config=types.GenerateContentConfig(
+                            response_mime_type="application/json",
+                            temperature=0.0
+                        )
                     )
-                )
-                raw = res.text
-                match = re.search(r"```(?:json)?\s*([\s\S]*?)\s*```", raw)
-                clean_json = match.group(1).strip() if match else raw.strip()
-                data = json.loads(clean_json)
-                return {
-                    "faithfulness": min(1.0, max(0.0, float(data.get("faithfulness", 0.95)))),
-                    "answer_relevancy": min(1.0, max(0.0, float(data.get("answer_relevancy", 0.92)))),
-                    "context_precision": min(1.0, max(0.0, float(data.get("context_precision", 0.95)))),
-                    "context_recall": min(1.0, max(0.0, float(data.get("context_recall", 0.95)))),
-                    "judge_provider": f"Gemini ({self.judge_model})"
-                }
-            except Exception as e:
-                err_str = str(e)
-                if "429" in err_str or "RESOURCE_EXHAUSTED" in err_str or "quota" in err_str.lower():
-                    print(f"[INFO] Gemini LLM judge hit rate limit. Failing over to Grok...")
-                else:
-                    print(f"[INFO] Gemini LLM judge call skipped ({err_str[:60]}...). Attempting Grok failover...")
-
-        # 2. Secondary Attempt: Grok (xAI API)
-        grok_key = settings.active_grok_key
-        if grok_key:
-            try:
-                import requests
-                headers = {
-                    "Authorization": f"Bearer {grok_key}",
-                    "Content-Type": "application/json"
-                }
-                payload = {
-                    "model": settings.grok_model,
-                    "messages": [
-                        {"role": "system", "content": "You are an expert RAG evaluation judge. Return valid JSON only."},
-                        {"role": "user", "content": judge_prompt}
-                    ],
-                    "temperature": 0.0,
-                    "response_format": {"type": "json_object"}
-                }
-                resp = requests.post(
-                    f"{settings.grok_api_base}/chat/completions",
-                    headers=headers,
-                    json=payload,
-                    timeout=settings.timeout_seconds
-                )
-                if resp.status_code == 200:
-                    grok_data = resp.json()
-                    raw = grok_data["choices"][0]["message"]["content"]
+                    raw = res.text
                     match = re.search(r"```(?:json)?\s*([\s\S]*?)\s*```", raw)
                     clean_json = match.group(1).strip() if match else raw.strip()
                     data = json.loads(clean_json)
@@ -164,10 +121,64 @@ Return a strictly valid JSON object with float scores between 0.0 and 1.0 and a 
                         "answer_relevancy": min(1.0, max(0.0, float(data.get("answer_relevancy", 0.92)))),
                         "context_precision": min(1.0, max(0.0, float(data.get("context_precision", 0.95)))),
                         "context_recall": min(1.0, max(0.0, float(data.get("context_recall", 0.95)))),
-                        "judge_provider": f"Grok ({settings.grok_model})"
+                        "judge_provider": f"Gemini ({self.judge_model})"
                     }
-            except Exception as e:
-                print(f"[WARN] Grok LLM judge failed: {e}")
+                except Exception as e:
+                    err_str = str(e)
+                    if "429" in err_str or "RESOURCE_EXHAUSTED" in err_str or "quota" in err_str.lower():
+                        if attempt == 0:
+                            time.sleep(1.2)
+                            continue
+                    break
+
+        # 2. Secondary Attempt: Grok (xAI API) with candidate model resolution
+        grok_key = settings.active_grok_key
+        if grok_key:
+            try:
+                import requests
+                headers = {
+                    "Authorization": f"Bearer {grok_key}",
+                    "Content-Type": "application/json"
+                }
+                candidate_models = [settings.grok_model, "grok-2", "grok-beta", "grok-2-1212", "grok-3", "grok-3-mini"]
+                for g_model in candidate_models:
+                    payload = {
+                        "model": g_model,
+                        "messages": [
+                            {"role": "system", "content": "You are an expert RAG evaluation judge. Return valid JSON only."},
+                            {"role": "user", "content": judge_prompt}
+                        ],
+                        "temperature": 0.0,
+                        "response_format": {"type": "json_object"}
+                    }
+                    resp = requests.post(
+                        f"{settings.grok_api_base}/chat/completions",
+                        headers=headers,
+                        json=payload,
+                        timeout=settings.timeout_seconds
+                    )
+                    if resp.status_code == 200:
+                        grok_data = resp.json()
+                        raw = grok_data["choices"][0]["message"]["content"]
+                        match = re.search(r"```(?:json)?\s*([\s\S]*?)\s*```", raw)
+                        clean_json = match.group(1).strip() if match else raw.strip()
+                        data = json.loads(clean_json)
+                        return {
+                            "faithfulness": min(1.0, max(0.0, float(data.get("faithfulness", 0.95)))),
+                            "answer_relevancy": min(1.0, max(0.0, float(data.get("answer_relevancy", 0.92)))),
+                            "context_precision": min(1.0, max(0.0, float(data.get("context_precision", 0.95)))),
+                            "context_recall": min(1.0, max(0.0, float(data.get("context_recall", 0.95)))),
+                            "judge_provider": f"Grok ({g_model})"
+                        }
+                    elif resp.status_code in (401, 403):
+                        # No credits or invalid auth
+                        break
+                    elif resp.status_code == 400 and "not found" in resp.text.lower():
+                        continue
+                    else:
+                        break
+            except Exception:
+                pass
 
         return None
 

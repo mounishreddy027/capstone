@@ -37,8 +37,8 @@ class Settings(BaseSettings):
     gemini_api_key: Optional[str] = None
     gemini_api_key_secondary: Optional[str] = None
     gemini_api_keys: Optional[str] = None  # Comma-separated list for load-balancing
-    gemini_model: str = "gemini-3.6-flash"
-    gemini_fallback_model: str = "gemini-3.7-flash"
+    gemini_model: str = "gemini-3.5-flash-lite"
+    gemini_fallback_model: str = "gemini-3.6-flash"
     judge_llm_model: str = "gemini-3.5-flash-lite"
 
     # Secondary Execution Provider: Grok (xAI API)

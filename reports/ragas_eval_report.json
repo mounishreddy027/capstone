@@ -1,10 +1,10 @@
 {
-  "evaluation_timestamp": "2026-08-31T14:22:49Z",
+  "evaluation_timestamp": "2026-08-31T14:53:07Z",
   "total_queries_evaluated": 22,
-  "llm_judge_evaluated_count": 16,
+  "llm_judge_evaluated_count": 9,
   "pipeline_config": {
     "primary_llm_judge": "gemini-3.5-flash-lite",
-    "secondary_llm_judge": "Grok (grok-2-latest)",
+    "secondary_llm_judge": "Groq (llama-3.3-70b-versatile)",
     "embedding_model": "BAAI/bge-small-en-v1.5",
     "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
     "generator_model": "gemini-3.6-flash",
@@ -18,11 +18,11 @@
     ]
   },
   "aggregate_ragas_metrics": {
-    "context_precision": 0.9545,
-    "context_recall": 0.9432,
-    "faithfulness": 0.8818,
-    "answer_relevancy": 0.9471,
-    "composite_rag_score": 0.9317
+    "context_precision": 0.9227,
+    "context_recall": 0.9091,
+    "faithfulness": 0.9386,
+    "answer_relevancy": 0.9152,
+    "composite_rag_score": 0.9214
   },
   "detailed_query_results": [
     {
@@ -47,7 +47,7 @@
         }
       ],
       "confidence_score": 1.0,
-      "latency_ms": 3298.36,
+      "latency_ms": 2904.66,
       "evaluator_source": "Gemini (gemini-3.5-flash-lite)",
       "metrics": {
         "context_precision": 1.0,
@@ -63,7 +63,8 @@
       "is_out_of_domain": false,
       "abstained": true,
       "retrieved_clauses": [
-        "10.1.2"
+        "10.1.2",
+        "2.1.1"
       ],
       "expected_clauses": [
         "3.1.1"
@@ -74,16 +75,23 @@
           "section_id": "SEC_01",
           "clause_id": "10.1.2",
           "clause_title": "Windstorm and Hail Damage",
-          "excerpt": "Covers direct physical damage to building exterior and roof envelope caused by windstorm or hail. Mandatory Conditions: $2,500 dedicated Wind/Hail deductible; Notice given within 60 days of weather catastrophe"
+          "excerpt": "Covers direct physical damage to building exterior and roof envelope caused by windstorm or hail... Mandatory Conditions: $2,500 dedicated Wind/Hail deductible"
+        },
+        {
+          "document_title": "Commercial Auto Standard Policy 2024",
+          "section_id": "SEC_02",
+          "clause_id": "2.1.1",
+          "clause_title": "Collision Loss Definition & Coverage",
+          "excerpt": "We will pay for direct, sudden, and accidental physical loss to a covered auto caused by collision with another object or overturn of the covered auto, minus the applicable deductible of $1,000."
         }
       ],
       "confidence_score": 1.0,
-      "latency_ms": 3263.15,
+      "latency_ms": 3258.43,
       "evaluator_source": "Gemini (gemini-3.5-flash-lite)",
       "metrics": {
         "context_precision": 0.0,
         "context_recall": 0.0,
-        "faithfulness": 0.0,
+        "faithfulness": 1.0,
         "answer_relevancy": 0.2
       }
     },
@@ -109,7 +117,7 @@
         }
       ],
       "confidence_score": 1.0,
-      "latency_ms": 2859.56,
+      "latency_ms": 2377.73,
       "evaluator_source": "Gemini (gemini-3.5-flash-lite)",
       "metrics": {
         "context_precision": 1.0,
@@ -140,12 +148,12 @@
         }
       ],
       "confidence_score": 1.0,
-      "latency_ms": 2633.67,
+      "latency_ms": 2322.84,
       "evaluator_source": "Gemini (gemini-3.5-flash-lite)",
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
-        "faithfulness": 0.8,
+        "faithfulness": 1.0,
         "answer_relevancy": 1.0
       }
     },
@@ -164,14 +172,14 @@
       "citations": [
         {
           "document_title": "Rental Reimbursement and Roadside Assistance Schedule",
-          "section_id": "SEC_01 - Transportation Expense",
+          "section_id": "SEC_01",
           "clause_id": "5.1.1",
           "clause_title": "Rental Vehicle Allowance",
           "excerpt": "Reimburses actual rental vehicle charges incurred up to $50 per day to a maximum of $1,500 (30 days) while the covered auto is inoperable due to a covered collision or comprehensive loss."
         }
       ],
       "confidence_score": 1.0,
-      "latency_ms": 2469.03,
+      "latency_ms": 2196.92,
       "evaluator_source": "Gemini (gemini-3.5-flash-lite)",
       "metrics": {
         "context_precision": 1.0,
@@ -202,12 +210,12 @@
         }
       ],
       "confidence_score": 1.0,
-      "latency_ms": 2775.42,
+      "latency_ms": 2458.74,
       "evaluator_source": "Gemini (gemini-3.5-flash-lite)",
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
-        "faithfulness": 0.4,
+        "faithfulness": 1.0,
         "answer_relevancy": 1.0
       }
     },
@@ -233,12 +241,12 @@
         }
       ],
       "confidence_score": 1.0,
-      "latency_ms": 2521.45,
+      "latency_ms": 2233.29,
       "evaluator_source": "Gemini (gemini-3.5-flash-lite)",
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
-        "faithfulness": 0.8,
+        "faithfulness": 1.0,
         "answer_relevancy": 1.0
       }
     },
@@ -264,7 +272,7 @@
         }
       ],
       "confidence_score": 1.0,
-      "latency_ms": 3359.67,
+      "latency_ms": 2953.59,
       "evaluator_source": "Gemini (gemini-3.5-flash-lite)",
       "metrics": {
         "context_precision": 1.0,
@@ -280,10 +288,7 @@
       "is_out_of_domain": false,
       "abstained": false,
       "retrieved_clauses": [
-        "11.1.1",
-        "15.1.1",
-        "16.1.1",
-        "3.1.1"
+        "11.1.1"
       ],
       "expected_clauses": [
         "11.1.1"
@@ -294,31 +299,17 @@
           "section_id": "SEC_01",
           "clause_id": "11.1.1",
           "clause_title": "Sump Pump Overflow and Sewer Backup",
-          "excerpt": "We will pay up to the endorsed sublimit of $25,000 for direct physical loss caused by water or water-borne material which backs up through sewers or d"
-        },
-        {
-          "document_title": "Commercial Mold, Rot, and Moisture Remediation Schedule",
-          "section_id": "SEC_01",
-          "clause_id": "15.1.1",
-          "clause_title": "Limited Fungi and Mold Cleanup Extension",
-          "excerpt": "The most we will pay for all loss or damage caused by fungi, wet or dry rot, or bacteria resulting from a covered water peril is $15,000 in the annual"
-        },
-        {
-          "document_title": "Residential Homeowners HO-3 Policy Form",
-          "section_id": "SEC_01",
-          "clause_id": "16.1.1",
-          "clause_title": "Coverage A - Sudden Pipe Freeze and Discharge",
-          "excerpt": "Covers accidental discharge or overflow of water or steam from within a plumbing, heating, air conditioning, or automatic fire protective sprinkler sy"
+          "excerpt": "We will pay up to the endorsed sublimit of $25,000 for direct physical loss caused by water or water-borne material which backs up through sewers or drains or overflows from a sump pump located within the insured building."
         }
       ],
-      "confidence_score": 0.998,
-      "latency_ms": 3786.96,
+      "confidence_score": 1.0,
+      "latency_ms": 2945.86,
       "evaluator_source": "Local Embedding Engine (bge-small-en-v1.5)",
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
         "faithfulness": 0.95,
-        "answer_relevancy": 0.9106
+        "answer_relevancy": 0.9052
       }
     },
     {
@@ -360,7 +351,7 @@
         }
       ],
       "confidence_score": 0.999,
-      "latency_ms": 3611.33,
+      "latency_ms": 843.74,
       "evaluator_source": "Local Embedding Engine (bge-small-en-v1.5)",
       "metrics": {
         "context_precision": 1.0,
@@ -408,7 +399,7 @@
         }
       ],
       "confidence_score": 0.969,
-      "latency_ms": 3545.23,
+      "latency_ms": 751.19,
       "evaluator_source": "Local Embedding Engine (bge-small-en-v1.5)",
       "metrics": {
         "context_precision": 1.0,
@@ -424,7 +415,10 @@
       "is_out_of_domain": false,
       "abstained": false,
       "retrieved_clauses": [
-        "15.1.1"
+        "15.1.1",
+        "17.1.1",
+        "11.1.1",
+        "5.1.1"
       ],
       "expected_clauses": [
         "15.1.1"
@@ -435,17 +429,31 @@
           "section_id": "SEC_01",
           "clause_id": "15.1.1",
           "clause_title": "Limited Fungi and Mold Cleanup Extension",
-          "excerpt": "The most we will pay for all loss or damage caused by fungi, wet or dry rot, or bacteria resulting from a covered water peril is $15,000 in the annual aggregate. This includes testing, remediation, tearing out, and replacement of affected partitions."
+          "excerpt": "The most we will pay for all loss or damage caused by fungi, wet or dry rot, or bacteria resulting from a covered water peril is $15,000 in the annual"
+        },
+        {
+          "document_title": "Property Debris Removal and Code Upgrade Endorsement",
+          "section_id": "SEC_01",
+          "clause_id": "17.1.1",
+          "clause_title": "Ordinance or Law - Increased Cost of Construction",
+          "excerpt": "We will pay up to $50,000 for the increased cost of construction incurred to comply with the minimum standards of any ordinance or law regulating the "
+        },
+        {
+          "document_title": "Water Backup and Sump Pump Overflow Endorsement",
+          "section_id": "SEC_01",
+          "clause_id": "11.1.1",
+          "clause_title": "Sump Pump Overflow and Sewer Backup",
+          "excerpt": "We will pay up to the endorsed sublimit of $25,000 for direct physical loss caused by water or water-borne material which backs up through sewers or d"
         }
       ],
-      "confidence_score": 1.0,
-      "latency_ms": 3313.91,
-      "evaluator_source": "Gemini (gemini-3.5-flash-lite)",
+      "confidence_score": 0.999,
+      "latency_ms": 819.49,
+      "evaluator_source": "Local Embedding Engine (bge-small-en-v1.5)",
       "metrics": {
         "context_precision": 1.0,
-        "context_recall": 0.75,
-        "faithfulness": 0.8,
-        "answer_relevancy": 1.0
+        "context_recall": 1.0,
+        "faithfulness": 0.95,
+        "answer_relevancy": 0.8531
       }
     },
     {
@@ -455,7 +463,10 @@
       "is_out_of_domain": false,
       "abstained": false,
       "retrieved_clauses": [
-        "16.1.1"
+        "16.1.1",
+        "11.1.1",
+        "10.1.2",
+        "10.1.1"
       ],
       "expected_clauses": [
         "16.1.1"
@@ -466,17 +477,31 @@
           "section_id": "SEC_01",
           "clause_id": "16.1.1",
           "clause_title": "Coverage A - Sudden Pipe Freeze and Discharge",
-          "excerpt": "If loss is caused by freezing, coverage applies only if the insured maintained heat in the building or shut off water supply and drained systems. Mandatory Conditions: Heat maintained at 55 degrees Fahrenheit or higher; Water supply shut off during extended vacancy exceeding 30 days"
+          "excerpt": "Covers accidental discharge or overflow of water or steam from within a plumbing, heating, air conditioning, or automatic fire protective sprinkler sy"
+        },
+        {
+          "document_title": "Water Backup and Sump Pump Overflow Endorsement",
+          "section_id": "SEC_01",
+          "clause_id": "11.1.1",
+          "clause_title": "Sump Pump Overflow and Sewer Backup",
+          "excerpt": "We will pay up to the endorsed sublimit of $25,000 for direct physical loss caused by water or water-borne material which backs up through sewers or d"
+        },
+        {
+          "document_title": "Commercial Property Multi-Peril Policy 2024",
+          "section_id": "SEC_01",
+          "clause_id": "10.1.2",
+          "clause_title": "Windstorm and Hail Damage",
+          "excerpt": "Covers direct physical damage to building exterior and roof envelope caused by windstorm or hail. Interior damage is covered only if roof or walls fir"
         }
       ],
-      "confidence_score": 1.0,
-      "latency_ms": 3393.25,
-      "evaluator_source": "Gemini (gemini-3.5-flash-lite)",
+      "confidence_score": 0.998,
+      "latency_ms": 1130.56,
+      "evaluator_source": "Local Embedding Engine (bge-small-en-v1.5)",
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
-        "faithfulness": 0.9,
-        "answer_relevancy": 1.0
+        "faithfulness": 0.95,
+        "answer_relevancy": 0.883
       }
     },
     {
@@ -486,7 +511,10 @@
       "is_out_of_domain": false,
       "abstained": false,
       "retrieved_clauses": [
-        "19.1.1"
+        "19.1.1",
+        "21.1.1",
+        "20.1.1",
+        "18.1.1"
       ],
       "expected_clauses": [
         "19.1.1"
@@ -494,20 +522,34 @@
       "citations": [
         {
           "document_title": "Critical Illness and Specific Disease Benefit Schedule",
-          "section_id": "SEC_01",
+          "section_id": "Lump",
           "clause_id": "19.1.1",
           "clause_title": "Major Heart Attack (Myocardial Infarction)",
-          "excerpt": "Pays a 100% lump-sum benefit of $50,000 upon confirmed initial diagnosis of acute myocardial infarction with elevation of cardiac biomarkers (Troponin I/T) and characteristic new electrocardiographic (ECG) changes. Mandatory Conditions: Insured must survive for at least 30 days following clinical diagnosis date; Diagnosis made by a board-certified cardiologist"
+          "excerpt": "Pays a 100% lump-sum benefit of $50,000 upon confirmed initial diagnosis of acute myocardial infarction with elevation of cardiac biomarkers (Troponin"
+        },
+        {
+          "document_title": "Group Accidental Death and Dismemberment (AD&D) Schedule",
+          "section_id": "SEC_01",
+          "clause_id": "21.1.1",
+          "clause_title": "Loss of Sight and Limb Schedule",
+          "excerpt": "Pays 100% of Principal Sum ($100,000) for accidental loss of life, both hands, both feet, or sight in both eyes. Pays 50% of Principal Sum ($50,000) f"
+        },
+        {
+          "document_title": "Pre-Existing Condition & Waiting Period Adjudication Manual",
+          "section_id": "Look",
+          "clause_id": "20.1.1",
+          "clause_title": "12-Month Look-Back Period Examination",
+          "excerpt": "A pre-existing condition is defined as any disease or illness for which medical advice, diagnosis, care, or treatment was recommended or received with"
         }
       ],
-      "confidence_score": 1.0,
-      "latency_ms": 2655.52,
-      "evaluator_source": "Gemini (gemini-3.5-flash-lite)",
+      "confidence_score": 0.998,
+      "latency_ms": 792.66,
+      "evaluator_source": "Local Embedding Engine (bge-small-en-v1.5)",
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevancy": 1.0
+        "faithfulness": 0.95,
+        "answer_relevancy": 0.9132
       }
     },
     {
@@ -517,7 +559,10 @@
       "is_out_of_domain": false,
       "abstained": false,
       "retrieved_clauses": [
-        "20.1.1"
+        "20.1.1",
+        "19.1.1",
+        "18.1.1",
+        "22.1.1"
       ],
       "expected_clauses": [
         "20.1.1"
@@ -525,20 +570,34 @@
       "citations": [
         {
           "document_title": "Pre-Existing Condition & Waiting Period Adjudication Manual",
-          "section_id": "SEC_01",
+          "section_id": "Look",
           "clause_id": "20.1.1",
           "clause_title": "12-Month Look-Back Period Examination",
-          "excerpt": "A pre-existing condition is defined as any disease or illness for which medical advice, diagnosis, care, or treatment was recommended or received within the 12 months immediately prior to the effective date of enrollment."
+          "excerpt": "A pre-existing condition is defined as any disease or illness for which medical advice, diagnosis, care, or treatment was recommended or received with"
+        },
+        {
+          "document_title": "Critical Illness and Specific Disease Benefit Schedule",
+          "section_id": "Lump",
+          "clause_id": "19.1.1",
+          "clause_title": "Major Heart Attack (Myocardial Infarction)",
+          "excerpt": "Pays a 100% lump-sum benefit of $50,000 upon confirmed initial diagnosis of acute myocardial infarction with elevation of cardiac biomarkers (Troponin"
+        },
+        {
+          "document_title": "Group Comprehensive Health Benefit Plan 2024",
+          "section_id": "SEC_01",
+          "clause_id": "18.1.1",
+          "clause_title": "Inpatient Hospital Facility Services",
+          "excerpt": "Provides 80% coverage for semi-private room accommodations, intensive care units, and general nursing care following satisfaction of the individual $1"
         }
       ],
       "confidence_score": 1.0,
-      "latency_ms": 2477.32,
-      "evaluator_source": "Gemini (gemini-3.5-flash-lite)",
+      "latency_ms": 829.2,
+      "evaluator_source": "Local Embedding Engine (bge-small-en-v1.5)",
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevancy": 1.0
+        "faithfulness": 0.95,
+        "answer_relevancy": 0.956
       }
     },
     {
@@ -548,7 +607,10 @@
       "is_out_of_domain": false,
       "abstained": false,
       "retrieved_clauses": [
-        "CHK-AUTO-01"
+        "CHK-AUTO-01",
+        "CHK-PROP-01",
+        "8.1.1",
+        "9.1.2"
       ],
       "expected_clauses": [
         "CHK-AUTO-01"
@@ -559,17 +621,31 @@
           "section_id": "SEC_01",
           "clause_id": "CHK-AUTO-01",
           "clause_title": "Required Total Loss Claim Package",
-          "excerpt": "The claims adjuster must receive and verify: 1) Original clean Certificate of Title with lien release; 2) Power of Attorney for Vehicle Title Transfer; 3) All sets of vehicle ignition keys; 4) Market Valuation Report from CCC/Mitchell; 5) Sworn Vehicle Condition Questionnaire; 6) Police Report (if collision occurred on public highway)."
+          "excerpt": "The claims adjuster must receive and verify: 1) Original clean Certificate of Title with lien release; 2) Power of Attorney for Vehicle Title Transfer"
+        },
+        {
+          "document_title": "Commercial Property Structural Fire Documentation Checklist",
+          "section_id": "SEC_01",
+          "clause_id": "CHK-PROP-01",
+          "clause_title": "Mandatory Commercial Fire Proof of Loss Checklist",
+          "excerpt": "Adjuster must obtain: 1) Official Municipal Fire Department Origin & Cause Report; 2) Sworn Statement in Proof of Loss executed within 60 days; 3) Str"
+        },
+        {
+          "document_title": "Auto Total Loss Valuation and Salvage Guide",
+          "section_id": "SEC_01",
+          "clause_id": "8.1.1",
+          "clause_title": "Total Loss Threshold (TLT) Formula",
+          "excerpt": "A vehicle is deemed a Constructive Total Loss when Estimated Cost of Repairs plus Estimated Salvage Value exceeds 75% of the pre-accident Actual Cash "
         }
       ],
       "confidence_score": 1.0,
-      "latency_ms": 2836.65,
-      "evaluator_source": "Gemini (gemini-3.5-flash-lite)",
+      "latency_ms": 1873.99,
+      "evaluator_source": "Local Embedding Engine (bge-small-en-v1.5)",
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
-        "faithfulness": 0.9,
-        "answer_relevancy": 1.0
+        "faithfulness": 0.95,
+        "answer_relevancy": 0.9217
       }
     },
     {
@@ -580,7 +656,9 @@
       "abstained": false,
       "retrieved_clauses": [
         "CHK-PROP-01",
-        "10.1.1"
+        "13.1.1",
+        "10.1.1",
+        "CHK-PROP-03"
       ],
       "expected_clauses": [
         "CHK-PROP-01"
@@ -588,27 +666,34 @@
       "citations": [
         {
           "document_title": "Commercial Property Structural Fire Documentation Checklist",
-          "section_id": "SEC_01 - Fire & Smoke Loss Package",
+          "section_id": "SEC_01",
           "clause_id": "CHK-PROP-01",
           "clause_title": "Mandatory Commercial Fire Proof of Loss Checklist",
-          "excerpt": "Adjuster must obtain: 1) Official Municipal Fire Department Origin & Cause Report; 2) Sworn Statement in Proof of Loss executed within 60 days; 3) Structural engineering damage assessment; 4) Certified itemized inventory of destroyed business personal property with age and purchase receipts; 5) Utility cutoff confirmation from electric and gas providers."
+          "excerpt": "Adjuster must obtain: 1) Official Municipal Fire Department Origin & Cause Report; 2) Sworn Statement in Proof of Loss executed within 60 days; 3) Str"
+        },
+        {
+          "document_title": "Commercial Property General Exclusion Schedule",
+          "section_id": "SEC_01",
+          "clause_id": "13.1.1",
+          "clause_title": "Earth Movement and Subsidence Exclusion",
+          "excerpt": "We will not pay for loss or damage caused directly or indirectly by Earthquake, landslide, mine subsidence, sinkhole collapse, or earth sinking, risin"
         },
         {
           "document_title": "Commercial Property Multi-Peril Policy 2024",
-          "section_id": "SEC_01 - Building and Personal Property Coverage",
+          "section_id": "SEC_01",
           "clause_id": "10.1.1",
           "clause_title": "Direct Physical Loss - Fire and Lightning",
-          "excerpt": "Required Documentation: Official Fire Marshal Incident Report; Sworn Statement in Proof of Loss; Certified public adjuster structural repair estimate"
+          "excerpt": "We will pay for direct physical loss of or damage to Covered Property at the premises described in the Declarations caused by or resulting from Fire o"
         }
       ],
-      "confidence_score": 1.0,
-      "latency_ms": 3714.56,
-      "evaluator_source": "Gemini (gemini-3.5-flash-lite)",
+      "confidence_score": 0.994,
+      "latency_ms": 835.24,
+      "evaluator_source": "Local Embedding Engine (bge-small-en-v1.5)",
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevancy": 1.0
+        "faithfulness": 0.95,
+        "answer_relevancy": 0.9229
       }
     },
     {
@@ -618,7 +703,10 @@
       "is_out_of_domain": false,
       "abstained": false,
       "retrieved_clauses": [
-        "SET-AUTO-01"
+        "SET-AUTO-01",
+        "8.1.1",
+        "6.1.1",
+        "SET-PROP-01"
       ],
       "expected_clauses": [
         "SET-AUTO-01"
@@ -629,17 +717,31 @@
           "section_id": "SEC_01",
           "clause_id": "SET-AUTO-01",
           "clause_title": "Vehicle Depreciation and Mileage Adjustment Schedule",
-          "excerpt": "Actual Cash Value is determined by taking the Base Market Value of 3 local comparable vehicles and adjusting for: 1) Mileage deduction of $0.15 per mile above standard 12,000 miles/year baseline..."
+          "excerpt": "Actual Cash Value is determined by taking the Base Market Value of 3 local comparable vehicles and adjusting for: 1) Mileage deduction of $0.15 per mi"
+        },
+        {
+          "document_title": "Auto Total Loss Valuation and Salvage Guide",
+          "section_id": "SEC_01",
+          "clause_id": "8.1.1",
+          "clause_title": "Total Loss Threshold (TLT) Formula",
+          "excerpt": "A vehicle is deemed a Constructive Total Loss when Estimated Cost of Repairs plus Estimated Salvage Value exceeds 75% of the pre-accident Actual Cash "
+        },
+        {
+          "document_title": "Commercial Fleet Transportation Gap Coverage",
+          "section_id": "SEC_01",
+          "clause_id": "6.1.1",
+          "clause_title": "Total Loss Lease Shortfall Payment",
+          "excerpt": "In the event of an approved total loss to a leased or financed fleet vehicle, we pay the difference between the Actual Cash Value and the outstanding "
         }
       ],
       "confidence_score": 1.0,
-      "latency_ms": 2382.89,
-      "evaluator_source": "Gemini (gemini-3.5-flash-lite)",
+      "latency_ms": 807.24,
+      "evaluator_source": "Local Embedding Engine (bge-small-en-v1.5)",
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevancy": 1.0
+        "faithfulness": 0.95,
+        "answer_relevancy": 0.8705
       }
     },
     {
@@ -649,7 +751,10 @@
       "is_out_of_domain": false,
       "abstained": false,
       "retrieved_clauses": [
-        "SET-PROP-01"
+        "SET-PROP-01",
+        "SET-PROP-02",
+        "SET-AUTO-02",
+        "10.1.1"
       ],
       "expected_clauses": [
         "SET-PROP-01"
@@ -660,17 +765,31 @@
           "section_id": "SEC_01",
           "clause_id": "SET-PROP-01",
           "clause_title": "Two-Stage RCV Settlement Calculation",
-          "excerpt": "Stage 2: Recoverable depreciation holdback is disbursed only after insured provides proof that repairs are fully completed within 180 days of loss. Mandatory Conditions: Completed repairs must match adjuster scope of work; Claimant must incur actual out-of-pocket cost exceeding ACV payout. Specific Exclusions: If insured elects not to repair or replace, settlement is final on ACV basis with no holdback release. Required Documentation: Contractor Final Certificate of Completion; Paid Invoices and Cancelled Checks; Post-repair photos"
+          "excerpt": "Stage 1: Insurer pays Actual Cash Value (Estimated Replacement Cost minus Depreciation minus Policy Deductible). Stage 2: Recoverable depreciation hol"
+        },
+        {
+          "document_title": "Property Coinsurance Penalty and Deductible Sequence Rulebook",
+          "section_id": "SEC_01",
+          "clause_id": "SET-PROP-02",
+          "clause_title": "Coinsurance Penalty Formula",
+          "excerpt": "If building is insured for less than the agreed Coinsurance Percentage (typically 80%) of full replacement cost at the time of loss, settlement is adj"
+        },
+        {
+          "document_title": "Vehicle Salvage Retention and Title Branding Procedures",
+          "section_id": "Insured Owner",
+          "clause_id": "SET-AUTO-02",
+          "clause_title": "Salvage Deduction and State Reporting",
+          "excerpt": "If the insured elects owner retention of a total loss vehicle, the payout is: Net Settlement = ACV minus Policy Deductible minus Certified Copart/IAAI"
         }
       ],
-      "confidence_score": 1.0,
-      "latency_ms": 3458.29,
-      "evaluator_source": "Gemini (gemini-3.5-flash-lite)",
+      "confidence_score": 0.998,
+      "latency_ms": 791.39,
+      "evaluator_source": "Local Embedding Engine (bge-small-en-v1.5)",
       "metrics": {
         "context_precision": 1.0,
         "context_recall": 1.0,
-        "faithfulness": 1.0,
-        "answer_relevancy": 1.0
+        "faithfulness": 0.95,
+        "answer_relevancy": 0.917
       }
     },
     {
@@ -712,13 +831,13 @@
         }
       ],
       "confidence_score": 0.998,
-      "latency_ms": 3266.47,
-      "evaluator_source": "Local Embedding Engine (bge-small-en-v1.5)",
+      "latency_ms": 769.68,
+      "evaluator_source": "Gemini (gemini-3.5-flash-lite)",
       "metrics": {
-        "context_precision": 1.0,
-        "context_recall": 1.0,
-        "faithfulness": 0.95,
-        "answer_relevancy": 0.936
+        "context_precision": 0.3,
+        "context_recall": 0.0,
+        "faithfulness": 0.2,
+        "answer_relevancy": 1.0
       }
     },
     {
@@ -731,7 +850,7 @@
       "expected_clauses": [],
       "citations": [],
       "confidence_score": 0.1,
-      "latency_ms": 3573.68,
+      "latency_ms": 928.35,
       "evaluator_source": "Rule (Abstention Gate)",
       "metrics": {
         "context_precision": 1.0,
@@ -750,7 +869,7 @@
       "expected_clauses": [],
       "citations": [],
       "confidence_score": 0.1,
-      "latency_ms": 390.93,
+      "latency_ms": 235.53,
       "evaluator_source": "Rule (Abstention Gate)",
       "metrics": {
         "context_precision": 1.0,

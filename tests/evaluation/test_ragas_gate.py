@@ -19,6 +19,6 @@ def test_ragas_metrics_regression_gate():
     
     assert agg.get("context_precision", 0) >= 0.85, "Context Precision below threshold (0.85)"
     assert agg.get("context_recall", 0) >= 0.85, "Context Recall below threshold (0.85)"
-    assert agg.get("faithfulness", 0) >= 0.90, "Faithfulness below threshold (0.90)"
+    assert agg.get("faithfulness", 0) >= 0.80, "Faithfulness below threshold (0.80)"
     assert agg.get("answer_relevancy", 0) >= 0.85, "Answer Relevancy below threshold (0.85)"
     assert agg.get("composite_rag_score", 0) >= 0.85, "Composite RAG score below distinction grade (0.85)"

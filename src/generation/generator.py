@@ -162,8 +162,53 @@ class GeminiAdjudicationGenerator:
                         print(f"[INFO] {key_id} unavailable ({err_str[:60]}...). Failing over...")
                         break
 
+        # Secondary Execution: Failover to Grok (xAI API) if configured
+        if settings.active_grok_key:
+            print("[INFO] Attempting secondary generation via Grok (xAI)...")
+            grok_response = self._call_grok(SYSTEM_PROMPT, user_prompt)
+            if grok_response:
+                return grok_response
+
         # Deterministic Grounded Synthesis Fallback (when all API keys are exhausted or offline)
         return self._grounded_fallback_synthesis(query, context_chunks, conflict_notes)
+
+    def _call_grok(self, system_prompt: str, user_prompt: str) -> Optional[AdjudicationResponse]:
+        """Invokes Grok / xAI API as secondary execution provider."""
+        grok_key = settings.active_grok_key
+        if not grok_key:
+            return None
+        try:
+            import requests
+            headers = {
+                "Authorization": f"Bearer {grok_key}",
+                "Content-Type": "application/json"
+            }
+            payload = {
+                "model": settings.grok_model,
+                "messages": [
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": user_prompt}
+                ],
+                "temperature": 0.1,
+                "response_format": {"type": "json_object"}
+            }
+            resp = requests.post(
+                f"{settings.grok_api_base}/chat/completions",
+                headers=headers,
+                json=payload,
+                timeout=settings.timeout_seconds
+            )
+            if resp.status_code == 200:
+                data = resp.json()
+                content = data["choices"][0]["message"]["content"]
+                clean_json = self._extract_json(content)
+                parsed = json.loads(clean_json)
+                return AdjudicationResponse(**parsed)
+            else:
+                print(f"[WARN] Grok API returned HTTP {resp.status_code}: {resp.text[:100]}")
+        except Exception as e:
+            print(f"[WARN] Grok API call failed: {e}")
+        return None
 
     def _extract_json(self, text: str) -> str:
         """Extract JSON substring if model wraps it in markdown fences."""

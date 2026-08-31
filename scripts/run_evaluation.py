@@ -62,7 +62,7 @@ def run_full_evaluation(offline: bool = False):
 
     # 1. Execute RAGAS Dataset Evaluation (AC-09)
     evaluator = RagasQualityEvaluator(pipeline=pipeline, reports_dir=reports_dir)
-    ragas_report = evaluator.evaluate_dataset()
+    ragas_report = evaluator.evaluate_dataset(offline=offline)
 
     # 2. Execute Multi-Model Comparative Benchmark (AC-10)
     comparator = LLMComparativeBenchmark(reports_dir=reports_dir)

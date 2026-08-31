@@ -33,12 +33,20 @@ class Settings(BaseSettings):
     app_env: str = "development"
     log_level: str = "INFO"
 
-    # LLM Settings (Multi-Key Pool & Fallback Models)
+    # LLM Settings (Primary Gemini, Secondary Grok, and Fallbacks)
     gemini_api_key: Optional[str] = None
     gemini_api_key_secondary: Optional[str] = None
     gemini_api_keys: Optional[str] = None  # Comma-separated list for load-balancing
     gemini_model: str = "gemini-3.6-flash"
     gemini_fallback_model: str = "gemini-3.7-flash"
+    judge_llm_model: str = "gemini-3.5-flash-lite"
+
+    # Secondary Execution Provider: Grok (xAI API)
+    grok_api_key: Optional[str] = None
+    xai_api_key: Optional[str] = None  # Alias for grok_api_key
+    grok_model: str = "grok-2-latest"
+    grok_api_base: str = "https://api.x.ai/v1"
+    
     max_retries: int = 3
     timeout_seconds: int = 30
 
@@ -124,8 +132,18 @@ class Settings(BaseSettings):
                 print(f"[WARN] Failed to parse feature_toggles.yaml: {e}")
 
     @property
+    def active_grok_key(self) -> Optional[str]:
+        """Returns active, non-placeholder Grok / xAI API key if configured."""
+        cand = self.grok_api_key or self.xai_api_key or os.getenv("GROK_API_KEY") or os.getenv("XAI_API_KEY")
+        if cand:
+            clean = cand.strip().strip('"').strip("'")
+            if clean and not (clean.startswith("your_") or "placeholder" in clean.lower()):
+                return clean
+        return None
+
+    @property
     def api_key_pool(self) -> List[str]:
-        """Returns a deduplicated list of active, non-placeholder API keys."""
+        """Returns a deduplicated list of active, non-placeholder Gemini API keys."""
         pool: List[str] = []
         raw_candidates = []
         if self.gemini_api_keys:

@@ -72,11 +72,11 @@ def check_api() -> bool:
     else:
         print(f"[INFO] API: {len(keys)} active Gemini key(s) detected (Judge: {settings.judge_llm_model})")
     
-    grok_key = settings.active_grok_key
-    if grok_key:
-        print(f"[INFO] API: Secondary Grok key detected ({settings.grok_model} active for failover)")
+    groq_key = settings.active_groq_key
+    if groq_key:
+        print(f"[INFO] API: Secondary Groq key detected ({settings.groq_model} active for failover)")
     else:
-        print("[INFO] API: Secondary Grok key not configured (Gemini pool + offline fallback active)")
+        print("[INFO] API: Secondary Groq key not configured (Gemini pool + offline fallback active)")
     return True
 
 

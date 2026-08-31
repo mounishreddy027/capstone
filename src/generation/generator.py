@@ -169,27 +169,27 @@ class GeminiAdjudicationGenerator:
                     if "404" in err_str or "API_KEY_INVALID" in err_str or "not found" in err_str.lower():
                         continue
 
-        # Secondary Execution: Failover to Grok (xAI API) if configured
-        if settings.active_grok_key:
-            grok_response = self._call_grok(SYSTEM_PROMPT, user_prompt)
-            if grok_response:
-                return grok_response
+        # Secondary Execution: Failover to Groq (GroqCloud LPU API) if configured
+        if settings.active_groq_key:
+            groq_response = self._call_groq(SYSTEM_PROMPT, user_prompt)
+            if groq_response:
+                return groq_response
 
         # Deterministic Grounded Synthesis Fallback (when all API keys are exhausted or offline)
         return self._grounded_fallback_synthesis(query, context_chunks, conflict_notes)
 
-    def _call_grok(self, system_prompt: str, user_prompt: str) -> Optional[AdjudicationResponse]:
-        """Invokes Grok / xAI API as secondary execution provider with model auto-negotiation."""
-        grok_key = settings.active_grok_key
-        if not grok_key:
+    def _call_groq(self, system_prompt: str, user_prompt: str) -> Optional[AdjudicationResponse]:
+        """Invokes GroqCloud LPU API as secondary execution provider with fast inference."""
+        groq_key = settings.active_groq_key
+        if not groq_key:
             return None
         try:
             import requests
             headers = {
-                "Authorization": f"Bearer {grok_key}",
+                "Authorization": f"Bearer {groq_key}",
                 "Content-Type": "application/json"
             }
-            candidate_models = [settings.grok_model, "grok-2", "grok-beta", "grok-2-1212", "grok-3", "grok-3-mini"]
+            candidate_models = [settings.groq_model, "llama-3.3-70b-versatile", "llama-3.1-8b-instant", "llama3-70b-8192", "mixtral-8x7b-32768"]
             for g_model in candidate_models:
                 payload = {
                     "model": g_model,
@@ -201,7 +201,7 @@ class GeminiAdjudicationGenerator:
                     "response_format": {"type": "json_object"}
                 }
                 resp = requests.post(
-                    f"{settings.grok_api_base}/chat/completions",
+                    f"{settings.groq_api_base}/chat/completions",
                     headers=headers,
                     json=payload,
                     timeout=settings.timeout_seconds
@@ -213,7 +213,7 @@ class GeminiAdjudicationGenerator:
                     parsed = json.loads(clean_json)
                     return AdjudicationResponse(**parsed)
                 elif resp.status_code in (401, 403):
-                    # Permission / credits error
+                    # Permission / invalid key error
                     break
                 elif resp.status_code == 400 and "not found" in resp.text.lower():
                     continue
@@ -222,6 +222,10 @@ class GeminiAdjudicationGenerator:
         except Exception:
             pass
         return None
+
+    def _call_grok(self, system_prompt: str, user_prompt: str) -> Optional[AdjudicationResponse]:
+        """Alias for backward compatibility."""
+        return self._call_groq(system_prompt, user_prompt)
 
     def _extract_json(self, text: str) -> str:
         """Extract JSON substring if model wraps it in markdown fences."""

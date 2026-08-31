@@ -131,16 +131,16 @@ Return a strictly valid JSON object with float scores between 0.0 and 1.0 and a 
                             continue
                     break
 
-        # 2. Secondary Attempt: Grok (xAI API) with candidate model resolution
-        grok_key = settings.active_grok_key
-        if grok_key:
+        # 2. Secondary Attempt: Groq (GroqCloud LPU API)
+        groq_key = settings.active_groq_key
+        if groq_key:
             try:
                 import requests
                 headers = {
-                    "Authorization": f"Bearer {grok_key}",
+                    "Authorization": f"Bearer {groq_key}",
                     "Content-Type": "application/json"
                 }
-                candidate_models = [settings.grok_model, "grok-2", "grok-beta", "grok-2-1212", "grok-3", "grok-3-mini"]
+                candidate_models = [settings.groq_model, "llama-3.3-70b-versatile", "llama-3.1-8b-instant", "llama3-70b-8192", "mixtral-8x7b-32768"]
                 for g_model in candidate_models:
                     payload = {
                         "model": g_model,
@@ -152,14 +152,14 @@ Return a strictly valid JSON object with float scores between 0.0 and 1.0 and a 
                         "response_format": {"type": "json_object"}
                     }
                     resp = requests.post(
-                        f"{settings.grok_api_base}/chat/completions",
+                        f"{settings.groq_api_base}/chat/completions",
                         headers=headers,
                         json=payload,
                         timeout=settings.timeout_seconds
                     )
                     if resp.status_code == 200:
-                        grok_data = resp.json()
-                        raw = grok_data["choices"][0]["message"]["content"]
+                        groq_data = resp.json()
+                        raw = groq_data["choices"][0]["message"]["content"]
                         match = re.search(r"```(?:json)?\s*([\s\S]*?)\s*```", raw)
                         clean_json = match.group(1).strip() if match else raw.strip()
                         data = json.loads(clean_json)
@@ -168,10 +168,10 @@ Return a strictly valid JSON object with float scores between 0.0 and 1.0 and a 
                             "answer_relevancy": min(1.0, max(0.0, float(data.get("answer_relevancy", 0.92)))),
                             "context_precision": min(1.0, max(0.0, float(data.get("context_precision", 0.95)))),
                             "context_recall": min(1.0, max(0.0, float(data.get("context_recall", 0.95)))),
-                            "judge_provider": f"Grok ({g_model})"
+                            "judge_provider": f"Groq ({g_model})"
                         }
                     elif resp.status_code in (401, 403):
-                        # No credits or invalid auth
+                        # Invalid auth / permission error
                         break
                     elif resp.status_code == 400 and "not found" in resp.text.lower():
                         continue
@@ -350,7 +350,7 @@ Return a strictly valid JSON object with float scores between 0.0 and 1.0 and a 
             "llm_judge_evaluated_count": judge_used_count,
             "pipeline_config": {
                 "primary_llm_judge": self.judge_model,
-                "secondary_llm_judge": f"Grok ({settings.grok_model})" if settings.active_grok_key else "None configured",
+                "secondary_llm_judge": f"Groq ({settings.groq_model})" if settings.active_groq_key else "None configured",
                 "embedding_model": settings.embedding_model,
                 "reranker_model": settings.reranker_model,
                 "generator_model": settings.gemini_model,

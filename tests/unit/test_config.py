@@ -46,3 +46,11 @@ def test_api_key_pool_parsing():
     assert "key_gamma" in pool
     assert "your_placeholder_key" not in pool
     assert len(pool) == 3
+
+
+def test_groq_key_resolution():
+    """Verify Groq API key resolution and alias support."""
+    from config.settings import Settings
+    cfg = Settings(groq_api_key="gsk_test_key_123")
+    assert cfg.active_groq_key == "gsk_test_key_123"
+    assert cfg.active_grok_key == "gsk_test_key_123"
